@@ -3,577 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plaiting Services — Botho Hair Boutique</title>
+<title>Plaiting | Botho Hair Boutique</title>
+<meta name="description" content="Cornrows, box braids, Fulani and knotless braids in Gaborone. Neat parts and gentle tension.">
+<meta name="theme-color" content="#FFF8F5">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared.css">
-<style>
-  /* ── PLAITING PAGE ── */
-
-  /* Style picker grid */
-  .styles-section { background: var(--warm-white); }
-  .styles-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px; background: var(--border); margin-top: 3.5rem;
-  }
-  .style-card {
-    background: var(--warm-white); overflow: hidden;
-    transition: background 0.3s; cursor: default;
-  }
-  .style-card:hover { background: var(--cream); }
-  .style-img {
-    position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--rose-light);
-  }
-  .style-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-  .style-card:hover .style-img img { transform: scale(1.05); }
-  .style-popular {
-    position: absolute; top: 1rem; right: 1rem;
-    background: var(--rose); color: #fff;
-    font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 0.25rem 0.7rem; font-weight: 500;
-  }
-  .style-info { padding: 1.8rem; }
-  .style-info h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem; color: var(--brown); margin-bottom: 0.5rem; font-weight: 500;
-  }
-  .style-info p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
-  .style-meta { display: flex; justify-content: space-between; align-items: center; }
-  .style-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--rose); font-weight: 300; }
-  .style-duration { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-  .style-wa {
-    display: block; margin-top: 1.2rem; text-align: center;
-    background: var(--brown); color: var(--cream);
-    padding: 0.65rem; font-size: 0.72rem; letter-spacing: 0.08em;
-    text-transform: uppercase; text-decoration: none; font-weight: 500;
-    transition: background 0.3s;
-  }
-  .style-wa:hover { background: var(--rose); }
-
-  /* What to expect */
-  .expect-section { background: var(--cream); }
-  .expect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .expect-img { position: relative; }
-  .expect-img img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
-  .expect-img-badge {
-    position: absolute; bottom: -1.5rem; right: -1.5rem;
-    background: var(--brown); color: var(--cream);
-    padding: 1.5rem; text-align: center;
-  }
-  .expect-img-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 2rem; display: block; }
-  .expect-img-badge span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
-  .expect-list { margin-top: 2rem; }
-  .expect-item {
-    display: flex; gap: 1rem; padding: 1.2rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .expect-item:last-child { border-bottom: none; }
-  .expect-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
-  .expect-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--brown); margin-bottom: 0.3rem; font-weight: 500; }
-  .expect-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
-
-  /* Aftercare tips */
-  .aftercare-section { background: var(--brown); padding: 5rem 4rem; }
-  .aftercare-section .section-title { color: var(--cream); }
-  .aftercare-section .section-tag { color: var(--rose-light); }
-  .aftercare-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;
-  }
-  .aftercare-card {
-    background: rgba(255,255,255,0.06); padding: 1.8rem;
-    border-top: 2px solid var(--rose);
-  }
-  .aftercare-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem; color: rgba(201,146,122,0.3); font-weight: 300; line-height: 1;
-    margin-bottom: 0.8rem;
-  }
-  .aftercare-card h4 { font-size: 0.82rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem; letter-spacing: 0.05em; }
-  .aftercare-card p { font-size: 0.78rem; color: rgba(250,246,241,0.55); line-height: 1.6; }
-
-  /* Pricing table */
-  .plaiting-pricing { background: var(--warm-white); }
-  .pricing-table {
-    width: 100%; border-collapse: collapse; margin-top: 3rem;
-  }
-  .pricing-table thead tr {
-    background: var(--brown); color: var(--cream);
-  }
-  .pricing-table th {
-    padding: 1rem 1.5rem; font-size: 0.7rem; letter-spacing: 0.12em;
-    text-transform: uppercase; font-weight: 500; text-align: left;
-  }
-  .pricing-table tbody tr {
-    border-bottom: 1px solid var(--border);
-    transition: background 0.2s;
-  }
-  .pricing-table tbody tr:hover { background: var(--cream); }
-  .pricing-table tbody tr.featured-row { background: rgba(201,146,122,0.08); }
-  .pricing-table td {
-    padding: 1.2rem 1.5rem; font-size: 0.88rem; color: var(--brown);
-  }
-  .pricing-table td:last-child { color: var(--rose); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
-  .table-badge {
-    display: inline-block; background: var(--rose); color: #fff;
-    font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.15rem 0.5rem; margin-left: 0.5rem; vertical-align: middle;
-  }
-  .table-wa {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    background: #25D366; color: #fff; padding: 0.35rem 0.8rem;
-    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
-    text-decoration: none; font-weight: 500; transition: background 0.2s;
-  }
-  .table-wa:hover { background: #1da851; }
-
-  /* Gallery strip */
-  .gallery-strip {
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    gap: 3px; background: var(--deep);
-  }
-  .gallery-item {
-    aspect-ratio: 3/4; overflow: hidden; cursor: pointer;
-  }
-  .gallery-item img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s, filter 0.4s;
-    filter: brightness(0.85);
-  }
-  .gallery-item:hover img { transform: scale(1.06); filter: brightness(1); }
-
-  /* FAQ */
-  .plaiting-faq { background: var(--cream); }
-  .faq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 3rem; }
-  .faq-item { background: var(--cream); padding: 1.8rem; cursor: pointer; transition: background 0.2s; }
-  .faq-item:hover { background: var(--warm-white); }
-  .faq-q {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.05rem; color: var(--brown); font-weight: 500;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  }
-  .faq-toggle { color: var(--rose); flex-shrink: 0; transition: transform 0.3s; }
-  .faq-item.open .faq-toggle { transform: rotate(45deg); }
-  .faq-a {
-    font-size: 0.85rem; color: var(--muted); line-height: 1.7;
-    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.3s;
-  }
-  .faq-item.open .faq-a { max-height: 200px; margin-top: 0.8rem; }
-
-  @media (max-width: 900px) {
-    .styles-grid { grid-template-columns: 1fr 1fr; }
-    .expect-grid { grid-template-columns: 1fr; }
-    .expect-img-badge { right: 0; bottom: 0; }
-    .aftercare-grid { grid-template-columns: 1fr 1fr; }
-    .gallery-strip { grid-template-columns: repeat(3, 1fr); }
-    .faq-cols { grid-template-columns: 1fr; }
-    .pricing-table { font-size: 0.82rem; }
-    .pricing-table th, .pricing-table td { padding: 0.9rem 1rem; }
-  }
-  @media (max-width: 600px) {
-    .styles-grid { grid-template-columns: 1fr; }
-    .aftercare-grid { grid-template-columns: 1fr; }
-    .gallery-strip { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="index.html" class="nav-logo">Botho Hair Boutique</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="../services.html">Services</a></li>
-    <li><a href="plaiting.html" class="active">Plaiting</a></li>
-    <li><a href="treatments.html">Treatments</a></li>
-    <li><a href="products.html">Products</a></li>
-    <li><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" class="nav-cta">Book Now</a></li>
-  </ul>
-  <button class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="services.html">All Services</a>
-  <a href="plaiting.html">Plaiting</a>
-  <a href="treatments.html">Treatments</a>
-  <a href="products.html">Products</a>
-  <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book." target="_blank">Book on WhatsApp</a>
-</div>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="Botho Hair Boutique, home">
+    <svg width="30" height="36" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 0 L52.2 5 L57 7 L52.2 9 L50 14 L47.8 9 L43 7 L47.8 5 Z" fill="#231F20"/><path d="M14 120 V54 A36 36 0 0 1 86 54 V120 Z" fill="#231F20"/><g fill="#FFF8F5"><ellipse cx="44" cy="50" rx="7" ry="13" transform="rotate(-32 44 50)"/><ellipse cx="56" cy="64" rx="7" ry="13" transform="rotate(32 56 64)"/><ellipse cx="44" cy="78" rx="7" ry="13" transform="rotate(-32 44 78)"/><ellipse cx="56" cy="92" rx="7" ry="13" transform="rotate(32 56 92)"/></g></svg>
+    <span class="brand-text"><span class="brand-name">BOTHO</span><span class="brand-sub">hair boutique</span></span>
+  </a>
+  <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../services.html" aria-current="page">Services</a>
+    <a href="../index.html#work">Our work</a>
+    <a href="../index.html#prices">Prices</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book on WhatsApp</a>
+  </nav>
+</header>
 
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="page-hero-left">
-    <p class="section-tag">Service 01</p>
-    <h1 class="section-title">Expert <em>Plaiting</em><br>Services</h1>
-    <p class="section-sub">Neat, long-lasting protective styles crafted for your hair type and face shape. Pain-free, always.</p>
-    <div class="page-hero-actions">
-      <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" class="btn-wa">💬 Book a Session</a>
-      <a href="#styles" class="btn-ghost" style="color:var(--rose-light);border-color:rgba(232,196,181,0.3)">See Styles ↓</a>
-    </div>
+<main id="main">
+<section class="hero hero-page">
+  <div class="hero-copy">
+    <nav class="crumbs rise" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Plaiting</span></nav>
+    <h1 class="display rise d1"><span>Neat parts,</span> <em>gentle hands.</em></h1>
+    <p class="lead rise d2">Long-lasting protective styles for your hair type and face shape.</p>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book a session</a><a href="#styles">See styles and prices</a></div>
   </div>
-  <div class="page-hero-right">
-    <img src="stylist-taking-care.jpg" alt="Plaiting Services">
+  <div class="hero-art rise d1">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <img class="hero-main" src="../assets/img/cornrows-maroon.jpg" alt="Client showing finished cornrows in the salon" width="933" height="1400" fetchpriority="high">
+    <img class="hero-snap" src="../assets/img/braiding.jpg" alt="Stylist plaiting long box braids" width="1400" height="933" loading="lazy">
+    <svg class="star star-a" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg>
   </div>
-</div>
+</section>
 
-<!-- BREADCRUMB -->
-<div class="breadcrumb">
-  <a href="../index.html">Home</a><span>/</span>
-  <a href="../services.html">Services</a><span>/</span>
-  <strong>Plaiting</strong>
-</div>
+<div class="marquee"><div class="track"><ul><li>Box braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Cornrows<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Fulani braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Knotless braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Straight back<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Ghana weaving<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul><ul aria-hidden="true"><li>Box braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Cornrows<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Fulani braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Knotless braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Straight back<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Ghana weaving<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul></div></div>
 
-<!-- MARQUEE -->
-<div class="marquee-bar">
-  <div class="marquee-track">
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Box Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Cornrows</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Fulani Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Knotless Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Straight Back</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Ghana Weaving</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Pain-Free Styling</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Box Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Cornrows</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Fulani Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Knotless Braids</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Straight Back</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Ghana Weaving</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Pain-Free Styling</span>
+<section class="wrap prices" id="styles">
+  <div class="prices-side">
+    <p class="eyebrow">Styles and prices</p>
+    <h2 class="h2">Pick your <em>style.</em></h2>
+    <p class="small">Prices in Pula and start from the amount shown. Length and thickness can change the final price, so we confirm it before you book.</p>
+    <a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20photo%20of%20a%20style%20I%20want." target="_blank" rel="noopener">Send a reference photo</a>
   </div>
-</div>
-
-<!-- STYLES -->
-<section class="styles-section" id="styles">
-  <div class="reveal">
-    <p class="section-tag">Choose Your Style</p>
-    <h2 class="section-title">Our <em>Plaiting</em> Menu</h2>
-    <p class="section-sub">Every style is executed with care and precision. Not sure which to pick? WhatsApp us a photo of the look you want.</p>
+  <div class="prices-main">
+    <ul class="rows">
+<li class="row">
+  <div class="row-head"><h3 class="h3">Straight back cornrows</h3><span class="amount">from P150</span></div>
+  <p>Sleek cornrows going straight to the back, without extensions. Low-maintenance and always sharp.</p>
+  <div class="row-meta"><span>1.5 to 2.5 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Straight%20back%20cornrows." target="_blank" rel="noopener" aria-label="Book this style: Straight back cornrows">Book this style</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Ghana weaving</h3><span class="amount">from P200</span></div>
+  <p>Raised feed-in cornrows for special occasions and styles that last.</p>
+  <div class="row-meta"><span>2 to 4 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Ghana%20weaving." target="_blank" rel="noopener" aria-label="Book this style: Ghana weaving">Book this style</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Box braids</h3><span class="amount">from P350</span></div>
+  <p>Our most booked style. Small, medium or large individual braids. Lasts 4 to 6 weeks.</p>
+  <div class="row-meta"><span>3 to 6 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Box%20braids." target="_blank" rel="noopener" aria-label="Book this style: Box braids">Book this style</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Knotless braids</h3><span class="amount">from P400</span></div>
+  <p>Lighter than box braids with no tension at the roots. Good for sensitive scalps.</p>
+  <div class="row-meta"><span>4 to 6 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Knotless%20braids." target="_blank" rel="noopener" aria-label="Book this style: Knotless braids">Book this style</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Fulani braids</h3><span class="amount">from P450</span></div>
+  <p>Centre part, side braids and signature beads and accessories.</p>
+  <div class="row-meta"><span>4 to 7 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Fulani%20braids." target="_blank" rel="noopener" aria-label="Book this style: Fulani braids">Book this style</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Your own reference</h3><span class="amount">Quote</span></div>
+  <p>Send us a photo of the look you want. We'll quote it and confirm availability.</p>
+  <div class="row-meta"><span>Time varies</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Your%20own%20reference." target="_blank" rel="noopener" aria-label="Book this style: Your own reference">Book this style</a></div>
+</li>
+    </ul>
   </div>
-  <div class="styles-grid">
-    <div class="style-card reveal">
-      <div class="style-img">
-        <img src="https://i.pinimg.com/736x/57/50/90/5750901eb10c465dc182c5de1bded7d1.jpg" alt="Box Braids">
-        <span class="style-popular">Most Booked</span>
-      </div>
-      <div class="style-info">
-        <h3>Box Braids</h3>
-        <p>Classic individual braids in any size — small, medium, or large. Neat, versatile, and a Botho signature. Lasts 4–6 weeks with proper care.</p>
-        <div class="style-meta">
-          <span class="style-price">from P350</span>
-          <span class="style-duration">⏱ 3–6 hrs</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20Box%20Braids." target="_blank" class="style-wa">💬 Book This Style</a>
-      </div>
+</section>
+
+<section class="band-petal">
+  <div class="wrap split">
+    <div class="collage">
+      <img class="collage-a" src="../assets/img/stylist-sectioning.jpg" alt="Stylist sectioning a client's natural hair" width="1400" height="933" loading="lazy">
+      <img class="collage-b" src="../assets/img/cornrows-stripes.jpg" alt="Client fixing her fresh cornrows" width="933" height="1400" loading="lazy">
+      <div class="badge" aria-hidden="true">No pulling,<br>no pain</div>
     </div>
-    <div class="style-card reveal">
-      <div class="style-img">
-        <img src="braided-cornrows-in-rows.png" alt="Straight Back">
-      </div>
-      <div class="style-info">
-        <h3>Straight Back Cornrows</h3>
-        <p>Clean, sleek cornrows going straight to the back. Low-maintenance and always sharp. A timeless style for any occasion.</p>
-        <div class="style-meta">
-          <span class="style-price">from P150</span>
-          <span class="style-duration">⏱ 1.5–2.5 hrs</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20Straight%20Back%20Cornrows." target="_blank" class="style-wa">💬 Book This Style</a>
-      </div>
-    </div>
-    <div class="style-card reveal">
-      <div class="style-img">
-        <img src="https://i.pinimg.com/736x/d3/74/f7/d374f794f6002b4cb694b98feee70ad9.jpg" alt="Fulani Braids">
-        <span class="style-popular">Statement Look</span>
-      </div>
-      <div class="style-info">
-        <h3>Fulani Braids</h3>
-        <p>Intricate pattern braids with a centre part, side braids, and signature accessories. A bold, cultural style that turns heads.</p>
-        <div class="style-meta">
-          <span class="style-price">from P450</span>
-          <span class="style-duration">⏱ 4–7 hrs</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20Fulani%20Braids." target="_blank" class="style-wa">💬 Book This Style</a>
-      </div>
-    </div>
-    <div class="style-card reveal">
-      <div class="style-img">
-        <img src="https://frohub.com/wp-content/uploads/2024/07/IMG_1130.jpg" alt="Knotless Braids">
-        <span class="style-popular">Gentle on Scalp</span>
-      </div>
-      <div class="style-info">
-        <h3>Knotless Braids</h3>
-        <p>Lighter than traditional box braids with no tension at the roots. Ideal for sensitive scalps. A sleek, natural-looking result.</p>
-        <div class="style-meta">
-          <span class="style-price">from P400</span>
-          <span class="style-duration">⏱ 4–6 hrs</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20Knotless%20Braids." target="_blank" class="style-wa">💬 Book This Style</a>
-      </div>
-    </div>
-    <div class="style-card reveal">
-      <div class="style-img">
-        <img src="https://i.pinimg.com/736x/a9/71/2e/a9712e5e76f6179190de5f5803dcc1f0.jpg" alt="Ghana Weaving">
-      </div>
-      <div class="style-info">
-        <h3>Ghana Weaving</h3>
-        <p>Feed-in cornrows with a raised, three-dimensional effect. Perfect for special occasions and styled looks that last.</p>
-        <div class="style-meta">
-          <span class="style-price">from P200</span>
-          <span class="style-duration">⏱ 2–4 hrs</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20Ghana%20Weaving." target="_blank" class="style-wa">💬 Book This Style</a>
-      </div>
-    </div>
-    <div class="style-card reveal">
-      <div class="style-img" style="background:var(--rose-light);display:flex;align-items:center;justify-content:center;">
-        <div style="text-align:center;padding:2rem;">
-          <div style="font-size:3rem;margin-bottom:1rem;">💬</div>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--brown);font-weight:500;">Custom Style</p>
-          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Send us a reference photo</p>
-        </div>
-      </div>
-      <div class="style-info">
-        <h3>Custom / Reference Style</h3>
-        <p>Have a photo of the exact style you want? Send it to us on WhatsApp and we'll quote you and confirm availability.</p>
-        <div class="style-meta">
-          <span class="style-price">Price on request</span>
-        </div>
-        <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20reference%20photo%20of%20a%20style%20I%20want." target="_blank" class="style-wa">💬 Send Reference</a>
-      </div>
+    <div class="split-copy">
+      <h2 class="h2">What to <em>expect.</em></h2>
+      <div class="facts">
+  <div class="fact"><h3 class="h3">Consultation first</h3><p>A quick chat about your hair, your lifestyle and the look you want.</p></div>
+  <div class="fact"><h3 class="h3">Prep and wash</h3><p>We wash and condition so your braids start on a clean, healthy base.</p></div>
+  <div class="fact"><h3 class="h3">Careful sectioning</h3><p>Neat, even sections are what make braids look clean and last.</p></div>
+  <div class="fact"><h3 class="h3">Finish and aftercare</h3><p>We seal your braids and show you how to look after them.</p></div>
+</div>
     </div>
   </div>
 </section>
 
-<!-- WHAT TO EXPECT -->
-<section class="expect-section">
-  <div class="expect-grid">
-    <div class="expect-img reveal">
-      <img src="stylist-woman-taking-care-her-client-afro-hair (1).jpg" alt="What to Expect">
-      <div class="expect-img-badge">
-        <strong>100%</strong>
-        <span>Pain-Free</span>
-      </div>
-    </div>
-    <div class="reveal">
-      <p class="section-tag">The Experience</p>
-      <h2 class="section-title">What to <em>Expect</em></h2>
-      <p class="section-sub">We want every visit to feel relaxed and comfortable — from the moment you arrive to the moment you leave.</p>
-      <div class="expect-list">
-        <div class="expect-item">
-          <div class="expect-icon">💆‍♀️</div>
-          <div>
-            <h4>Consultation First</h4>
-            <p>We start with a quick chat about your hair type, lifestyle, and the look you want. No surprises.</p>
-          </div>
-        </div>
-        <div class="expect-item">
-          <div class="expect-icon">🧴</div>
-          <div>
-            <h4>Hair Prep & Wash</h4>
-            <p>We wash and condition your hair before styling to ensure a clean, healthy base for your braids.</p>
-          </div>
-        </div>
-        <div class="expect-item">
-          <div class="expect-icon">✂️</div>
-          <div>
-            <h4>Careful Sectioning</h4>
-            <p>Every section is neat and even — the foundation of clean, long-lasting braids.</p>
-          </div>
-        </div>
-        <div class="expect-item">
-          <div class="expect-icon">✨</div>
-          <div>
-            <h4>Finishing & Aftercare Advice</h4>
-            <p>We seal and finish your braids properly, then walk you through how to care for them at home.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="band-dark">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="wrap stack">
+    <div class="head"><p class="eyebrow">Keep them fresh</p><h2 class="h2 h2-large"><em>Aftercare,</em> made simple.</h2></div>
+    <ol class="steps">
+      <li><span class="num">1</span><strong>Moisturise daily</strong><span>A light water-based mist on your braids and scalp stops dryness.</span></li>
+      <li><span class="num">2</span><strong>Sleep in satin</strong><span>A satin bonnet or pillowcase cuts friction and frizz.</span></li>
+      <li><span class="num">3</span><strong>Oil weekly</strong><span>A little growth oil on the scalp every 5 to 7 days.</span></li>
+      <li><span class="num">4</span><strong>Take down on time</strong><span>Remove braids by 6 to 8 weeks to avoid matting and breakage.</span></li>
+    </ol>
   </div>
 </section>
 
-<!-- AFTERCARE -->
-<section class="aftercare-section">
-  <div class="reveal">
-    <p class="section-tag">Keep Them Fresh</p>
-    <h2 class="section-title">Braid <em>Aftercare</em> Tips</h2>
-  </div>
-  <div class="aftercare-grid">
-    <div class="aftercare-card reveal">
-      <div class="aftercare-num">01</div>
-      <h4>Moisturise Daily</h4>
-      <p>Spray a light water-based moisturiser or hair mist on your braids and scalp every day to prevent dryness.</p>
-    </div>
-    <div class="aftercare-card reveal">
-      <div class="aftercare-num">02</div>
-      <h4>Sleep with a Satin Bonnet</h4>
-      <p>Cotton pillowcases cause friction and frizz. A satin bonnet or pillowcase keeps braids smooth and neat for longer.</p>
-    </div>
-    <div class="aftercare-card reveal">
-      <div class="aftercare-num">03</div>
-      <h4>Oil Your Scalp Weekly</h4>
-      <p>Apply a light oil (like our Growth Oil) to your scalp between braids every 5–7 days to keep it nourished.</p>
-    </div>
-    <div class="aftercare-card reveal">
-      <div class="aftercare-num">04</div>
-      <h4>Don't Leave In Too Long</h4>
-      <p>Remove braids by 6–8 weeks maximum. Leaving them longer risks matting, breakage, and scalp buildup.</p>
-    </div>
+<section class="wrap stack" id="gallery">
+  <h2 class="h2">Fresh from <em>the chair</em></h2>
+  <div class="bento">
+    <img class="b1" src="../assets/img/braids-client.jpg" alt="Client with long box braids" width="933" height="1400" loading="lazy">
+    <img class="b2" src="../assets/img/braiding.jpg" alt="Stylist plaiting long box braids" width="1400" height="933" loading="lazy">
+    <img class="b3" src="../assets/img/cornrows-sage.jpg" alt="Fresh cornrows on a client in the salon chair" width="933" height="1400" loading="lazy">
+    <img class="b4" src="../assets/img/cornrows-stripes.jpg" alt="Client fixing her fresh cornrows" width="933" height="1400" loading="lazy">
+    <img class="b5" src="../assets/img/stylist-sectioning.jpg" alt="Stylist sectioning a client's natural hair" width="1400" height="933" loading="lazy">
   </div>
 </section>
 
-<!-- PRICING TABLE -->
-<section class="plaiting-pricing">
-  <div class="reveal">
-    <p class="section-tag">Pricing</p>
-    <h2 class="section-title"><em>Transparent</em> Pricing</h2>
-    <p class="section-sub">All prices in Botswana Pula. WhatsApp us to confirm exact pricing — it may vary based on hair length and thickness.</p>
-  </div>
-  <table class="pricing-table reveal">
-    <thead>
-      <tr>
-        <th>Style</th>
-        <th>Description</th>
-        <th>Duration</th>
-        <th>Price (BWP)</th>
-        <th>Book</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Straight Back Cornrows</td>
-        <td>Classic back cornrows, no extensions</td>
-        <td>1.5–2.5 hrs</td>
-        <td>from P150</td>
-        <td><a href="https://wa.me/26778416589?text=Book%20Straight%20Back%20Cornrows" target="_blank" class="table-wa">💬 Book</a></td>
-      </tr>
-      <tr>
-        <td>Ghana Weaving</td>
-        <td>Feed-in raised cornrows</td>
-        <td>2–4 hrs</td>
-        <td>from P200</td>
-        <td><a href="https://wa.me/26778416589?text=Book%20Ghana%20Weaving" target="_blank" class="table-wa">💬 Book</a></td>
-      </tr>
-      <tr class="featured-row">
-        <td>Box Braids <span class="table-badge">Popular</span></td>
-        <td>Individual braids, all sizes</td>
-        <td>3–6 hrs</td>
-        <td>from P350</td>
-        <td><a href="https://wa.me/26778416589?text=Book%20Box%20Braids" target="_blank" class="table-wa">💬 Book</a></td>
-      </tr>
-      <tr>
-        <td>Knotless Braids <span class="table-badge">Gentle</span></td>
-        <td>No-tension knotless method</td>
-        <td>4–6 hrs</td>
-        <td>from P400</td>
-        <td><a href="https://wa.me/26778416589?text=Book%20Knotless%20Braids" target="_blank" class="table-wa">💬 Book</a></td>
-      </tr>
-      <tr>
-        <td>Fulani Braids <span class="table-badge">Statement</span></td>
-        <td>Pattern braids with accessories</td>
-        <td>4–7 hrs</td>
-        <td>from P450</td>
-        <td><a href="https://wa.me/26778416589?text=Book%20Fulani%20Braids" target="_blank" class="table-wa">💬 Book</a></td>
-      </tr>
-      <tr>
-        <td>Custom Style</td>
-        <td>Reference photo required</td>
-        <td>Varies</td>
-        <td>Quote on request</td>
-        <td><a href="https://wa.me/26778416589?text=Custom%20style%20request" target="_blank" class="table-wa">💬 Enquire</a></td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- GALLERY STRIP -->
-<div class="gallery-strip">
-  <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwQE0097sSFogjK6MK59AOlUPA0HvFobBK-w&s" alt="Braids"></div>
-  <div class="gallery-item"><img src="https://www.byrdie.com/thmb/5crSBvWDrMz6VQDKYJAjeGQrNxM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/protectivestyles18-37326e99902944bfbad39ae12003d186.png" alt="Fulani"></div>
-  <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/1237/4542/files/SaveClip.App_469504670_18474880861045376_32608652345576454_n_480x480.jpg?v=1735056831" alt="Straight Back"></div>
-  <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0844/2144/3882/files/auburn_knotless_braids_updo_480x480.jpg?v=1711014651" alt="Style"></div>
-  <div class="gallery-item"><img src="stylist-woman-taking-care-her-client-afro-hair (1).jpg alt="Hair"></div>
+<section class="band-rule">
+  <div class="wrap stack">
+    <h2 class="h2">Good to know</h2>
+    <div class="facts">
+  <div class="fact"><h3 class="h3">How long do braids last?</h3><p>Usually 4 to 8 weeks with proper care. Take them out by week 6 to 8 to protect your natural hair.</p></div>
+  <div class="fact"><h3 class="h3">Do I bring my own hair?</h3><p>No need for most styles, we supply extensions. Tell us your preferred length and colour.</p></div>
+  <div class="fact"><h3 class="h3">Is plaiting painful?</h3><p>Not here. We never pull too tight and we check your comfort throughout.</p></div>
+  <div class="fact"><h3 class="h3">Can I wash my braids?</h3><p>Yes. Use diluted shampoo, focus on the scalp and let them dry completely.</p></div>
+  <div class="fact"><h3 class="h3">How should I prepare?</h3><p>Come with clean, detangled hair if you can, or we can wash it. Bring a reference photo.</p></div>
+  <div class="fact"><h3 class="h3">How do I book?</h3><p>WhatsApp us the style and your preferred date. We'll confirm your slot.</p></div>
 </div>
-
-<!-- FAQ -->
-<section class="plaiting-faq">
-  <div class="reveal">
-    <p class="section-tag">Questions</p>
-    <h2 class="section-title">Plaiting <em>FAQ</em></h2>
-  </div>
-  <div class="faq-cols">
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How long do braids last? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">With proper care, our braids last 4–8 weeks. We recommend removing them by week 6–8 to protect your natural hair.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Do I need to bring my own hair? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">No — we supply extensions for most styles. Just tell us your preferred length and colour when booking.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Is plaiting painful? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Not at Botho. We specialise in pain-free styling — we never pull too tight and check your comfort throughout.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Can I wash my braids? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Yes. Use a diluted shampoo, focus on the scalp, and let them air dry completely to prevent mildew or loosening.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">What should I do before my appointment? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Come with detangled, clean hair if possible — or we can wash it for you. Bring a reference photo if you have one.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How do I book? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Just WhatsApp us! Tell us which style you want and your preferred date. We'll confirm your slot quickly.</div>
-    </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="../index.html" class="nav-logo">Botho Hair Boutique</a>
-      <p>Premium hair care services in Gaborone. Expert plaiting, treatments, and growth products for every hair type.</p>
-      <a href="https://wa.me/26778416589" target="_blank" class="footer-wa-link">💬 Chat With Us</a>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <h2 class="h2">Ready for your <em>next look?</em></h2>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
-    <div><h5>Services</h5><ul>
-      <li><a href="plaiting.html">Plaiting Services</a></li>
-      <li><a href="treatments.html">Hair Treatments</a></li>
-      <li><a href="products.html">Hair Products</a></li>
-    </ul></div>
-    <div><h5>Navigate</h5><ul>
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../services.html">All Services</a></li>
-      <li><a href="../index.html#pricing">Pricing</a></li>
-      <li><a href="../index.html#faq">FAQ</a></li>
-    </ul></div>
-    <div class="footer-contact"><h5>Find Us</h5>
-      <p>📍 Gaborone, Botswana</p>
-      <p style="margin-top:0.5rem">💬 +267 00 000 000</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Botho Hair Boutique. All rights reserved.</p>
-    <div class="footer-social">
-      <a href="#" class="social-btn">fb</a>
-      <a href="#" class="social-btn">ig</a>
-      <a href="https://wa.me/26778416589" target="_blank" class="social-btn">wa</a>
+    <p class="wordmark" aria-hidden="true">BOTHO</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../services.html">All services</a>
+      <a href="../services/plaiting.html">Plaiting</a>
+      <a href="../services/treatments.html">Treatments</a>
+      <a href="../services/products.html">Products</a>
+    </nav>
+    <div class="footer-base">
+      <span>© 2026 Botho Hair Boutique, Gaborone</span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>
 </footer>
-
-<a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" class="floating-wa">💬</a>
-
-<script>
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').style.boxShadow = window.scrollY > 50 ? '0 4px 24px rgba(26,20,16,0.08)' : 'none';
-  });
-  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-  function toggleFaq(item) { item.classList.toggle('open'); }
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); } });
-  }, { threshold: 0.08 });
-  reveals.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.1}s`; observer.observe(el); });
-</script>
 </body>
 </html>

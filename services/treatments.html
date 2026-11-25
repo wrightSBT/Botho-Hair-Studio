@@ -3,525 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hair Treatments — Botho Hair Boutique</title>
+<title>Hair treatments | Botho Hair Boutique</title>
+<meta name="description" content="Deep conditioning, scalp therapy, protein and steam treatments, and a 3-month growth programme in Gaborone.">
+<meta name="theme-color" content="#FFF8F5">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared.css">
-<style>
-  /* ── TREATMENTS PAGE ── */
-
-  /* Treatments grid */
-  .treatments-grid-section { background: var(--warm-white); }
-  .treatments-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr);
-    gap: 1.5px; background: var(--border); margin-top: 3.5rem;
-  }
-  .treatment-card {
-    background: var(--warm-white); padding: 3rem;
-    display: grid; grid-template-columns: auto 1fr; gap: 2rem;
-    transition: background 0.3s; align-items: start;
-  }
-  .treatment-card:hover { background: var(--cream); }
-  .tc-icon-wrap {
-    width: 5rem; height: 5rem; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; flex-shrink: 0;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .treatment-card:hover .tc-icon-wrap { background: var(--rose); border-color: var(--rose); }
-  .tc-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.85rem; color: var(--rose); margin-bottom: 0.8rem; font-weight: 500;
-    letter-spacing: 0.1em;
-  }
-  .tc-content h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem; color: var(--brown); margin-bottom: 0.7rem; font-weight: 500;
-  }
-  .tc-content p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
-  .tc-details { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .tc-detail { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-  .tc-detail strong { color: var(--brown); display: block; font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: 0; text-transform: none; }
-  .tc-benefits { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.5rem; }
-  .tc-benefit { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--muted); }
-  .tc-benefit::before { content: '✦'; color: var(--rose); font-size: 0.65rem; flex-shrink: 0; }
-  .tc-wa {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: var(--brown); color: var(--cream);
-    padding: 0.65rem 1.4rem; font-size: 0.75rem; letter-spacing: 0.08em;
-    text-transform: uppercase; text-decoration: none; font-weight: 500;
-    transition: background 0.3s;
-  }
-  .tc-wa:hover { background: var(--rose); }
-
-  /* Growth programme feature */
-  .programme-section {
-    background: var(--cream); display: grid;
-    grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden;
-  }
-  .programme-left {
-    padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center;
-  }
-  .programme-right {
-    position: relative; background: var(--rose-light); overflow: hidden;
-  }
-  .programme-right img { width: 100%; height: 100%; object-fit: cover; }
-  .programme-badge {
-    position: absolute; bottom: 2rem; left: 2rem;
-    background: var(--brown); color: var(--cream); padding: 1.5rem;
-    border-left: 3px solid var(--rose);
-  }
-  .programme-badge strong {
-    font-family: 'Cormorant Garamond', serif; font-size: 2rem; display: block;
-  }
-  .programme-badge span { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
-  .programme-steps { margin-top: 2.5rem; }
-  .prog-step {
-    display: flex; gap: 1.2rem; padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .prog-step:last-child { border-bottom: none; }
-  .prog-month {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.8rem; color: var(--rose); font-weight: 300;
-    line-height: 1; flex-shrink: 0; width: 3rem;
-  }
-  .prog-step h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--brown); margin-bottom: 0.3rem; font-weight: 500; }
-  .prog-step p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
-
-  /* Before/after --> */
-  .ba-section { background: var(--warm-white); }
-  .ba-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3.5rem;
-  }
-  .ba-images { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .ba-img {
-    position: relative; overflow: hidden;
-    aspect-ratio: 3/4; background: var(--rose-light);
-  }
-  .ba-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-  .ba-img:hover img { transform: scale(1.04); }
-  .ba-label {
-    position: absolute; bottom: 0.7rem; left: 50%; transform: translateX(-50%);
-    background: rgba(26,20,16,0.7); color: var(--cream);
-    font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.25rem 0.6rem; white-space: nowrap;
-  }
-  .ba-info { padding: 1.5rem 0; }
-  .ba-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); margin-bottom: 0.4rem; font-weight: 500; }
-  .ba-info p { font-size: 0.82rem; color: var(--muted); }
-
-  /* Ingredients highlight */
-  .ingredients-section { background: var(--brown); padding: 5rem 4rem; }
-  .ingredients-section .section-title { color: var(--cream); }
-  .ingredients-section .section-tag { color: var(--rose-light); }
-  .ingredients-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
-    background: rgba(255,255,255,0.1); margin-top: 3rem;
-  }
-  .ingredient-card {
-    background: rgba(255,255,255,0.04); padding: 2.5rem;
-    text-align: center; transition: background 0.3s;
-  }
-  .ingredient-card:hover { background: rgba(255,255,255,0.08); }
-  .ing-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
-  .ingredient-card h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem; color: var(--cream); margin-bottom: 0.6rem; font-weight: 500;
-  }
-  .ingredient-card p { font-size: 0.8rem; color: rgba(250,246,241,0.55); line-height: 1.6; }
-
-  /* Pricing --> */
-  .treatments-pricing { background: var(--cream); }
-  .pricing-cards-row {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
-    background: var(--border); margin-top: 3rem;
-  }
-  .p-card { background: var(--cream); padding: 2.5rem; }
-  .p-card.featured { background: var(--brown); }
-  .p-card-tag {
-    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--rose); margin-bottom: 0.5rem; font-weight: 500;
-  }
-  .p-card.featured .p-card-tag { color: var(--rose-light); }
-  .p-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem; color: var(--brown); margin-bottom: 0.8rem; font-weight: 500;
-  }
-  .p-card.featured h3 { color: var(--cream); }
-  .p-card-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem; color: var(--rose); font-weight: 300;
-    margin-bottom: 0.3rem;
-  }
-  .p-card.featured .p-card-price { color: var(--rose-light); }
-  .p-card-unit { font-size: 0.72rem; color: var(--muted); margin-bottom: 1.5rem; }
-  .p-card.featured .p-card-unit { color: rgba(250,246,241,0.5); }
-  .p-card-feature {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem;
-  }
-  .p-card.featured .p-card-feature { color: rgba(250,246,241,0.7); }
-  .p-check { color: var(--rose); font-size: 0.7rem; }
-  .p-card.featured .p-check { color: var(--rose-light); }
-  .p-divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
-  .p-card.featured .p-divider { background: rgba(255,255,255,0.1); }
-  .p-book-btn {
-    display: block; text-align: center; margin-top: 1.8rem;
-    padding: 0.8rem; font-size: 0.75rem; letter-spacing: 0.08em;
-    text-transform: uppercase; text-decoration: none; font-weight: 500;
-    background: var(--brown); color: var(--cream);
-    transition: background 0.3s;
-  }
-  .p-card.featured .p-book-btn { background: var(--rose); }
-  .p-book-btn:hover { background: var(--rose); }
-  .p-card.featured .p-book-btn:hover { background: var(--rose-light); color: var(--brown); }
-
-  @media (max-width: 900px) {
-    .treatments-grid { grid-template-columns: 1fr; }
-    .treatment-card { grid-template-columns: 1fr; }
-    .programme-section { grid-template-columns: 1fr; }
-    .programme-right { height: 50vw; }
-    .ba-grid { grid-template-columns: 1fr; }
-    .ingredients-grid { grid-template-columns: 1fr 1fr; }
-    .pricing-cards-row { grid-template-columns: 1fr; }
-    .programme-left { padding: 3.5rem 1.5rem; }
-  }
-</style>
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="navbar">
-  <a href="index.html" class="nav-logo">Botho Hair Boutique</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="services/plaiting.html">Plaiting</a></li>
-    <li><a href="services/treatments.html" class="active">Treatments</a></li>
-    <li><a href="services/products.html">Products</a></li>
-    <li><a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" class="nav-cta">Book Now</a></li>
-  </ul>
-  <button class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="services.html">All Services</a>
-  <a href="services/plaiting.html">Plaiting</a>
-  <a href="services/treatments.html">Treatments</a>
-  <a href="services/products.html">Products</a>
-  <a href="https://wa.me/26778416589?text=Hi%20Botho!" target="_blank">Book on WhatsApp</a>
-</div>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="Botho Hair Boutique, home">
+    <svg width="30" height="36" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 0 L52.2 5 L57 7 L52.2 9 L50 14 L47.8 9 L43 7 L47.8 5 Z" fill="#231F20"/><path d="M14 120 V54 A36 36 0 0 1 86 54 V120 Z" fill="#231F20"/><g fill="#FFF8F5"><ellipse cx="44" cy="50" rx="7" ry="13" transform="rotate(-32 44 50)"/><ellipse cx="56" cy="64" rx="7" ry="13" transform="rotate(32 56 64)"/><ellipse cx="44" cy="78" rx="7" ry="13" transform="rotate(-32 44 78)"/><ellipse cx="56" cy="92" rx="7" ry="13" transform="rotate(32 56 92)"/></g></svg>
+    <span class="brand-text"><span class="brand-name">BOTHO</span><span class="brand-sub">hair boutique</span></span>
+  </a>
+  <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../services.html" aria-current="page">Services</a>
+    <a href="../index.html#work">Our work</a>
+    <a href="../index.html#prices">Prices</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book on WhatsApp</a>
+  </nav>
+</header>
 
-<div class="page-hero">
-  <div class="page-hero-left">
-    <p class="section-tag">Service 02</p>
-    <h1 class="section-title">Restorative<br><em>Hair Treatments</em></h1>
-    <p class="section-sub">Deep nourishment, scalp healing, and growth programmes that strengthen every strand from the inside out.</p>
-    <div class="page-hero-actions">
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" class="btn-wa">💬 Book a Treatment</a>
-      <a href="#treatments" class="btn-ghost" style="color:var(--rose-light);border-color:rgba(232,196,181,0.3)">See Treatments ↓</a>
-    </div>
+<main id="main">
+<section class="hero hero-page">
+  <div class="hero-copy">
+    <nav class="crumbs rise" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Treatments</span></nav>
+    <h1 class="display rise d1"><span>Healthy from</span> <em>root to tip.</em></h1>
+    <p class="lead rise d2">Deep nourishment, scalp care and growth programmes that strengthen every strand.</p>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book a treatment</a><a href="#treatments">See treatments</a></div>
   </div>
-  <div class="page-hero-right">
-    <img src="natural-self-care-products-composition.jpg" alt="Hair Treatments">
+  <div class="hero-art rise d1">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <img class="hero-main" src="../assets/img/afro-care.jpg" alt="Woman applying product to her natural afro hair" width="1400" height="933" fetchpriority="high">
+    <img class="hero-snap" src="../assets/img/products-blush.jpg" alt="Hair care products on a blush background" width="1400" height="934" loading="lazy">
+    <svg class="star star-a" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg>
   </div>
-</div>
+</section>
 
-<div class="breadcrumb">
-  <a href="index.html">Home</a><span>/</span>
-  <a href="services.html">Services</a><span>/</span>
-  <strong>Treatments</strong>
-</div>
+<div class="marquee"><div class="track"><ul><li>Deep conditioning<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Scalp therapy<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Growth programme<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Steam treatment<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Protein treatment<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Hot oil<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul><ul aria-hidden="true"><li>Deep conditioning<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Scalp therapy<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Growth programme<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Steam treatment<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Protein treatment<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Hot oil<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul></div></div>
 
-<div class="marquee-bar">
-  <div class="marquee-track">
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Deep Conditioning</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Scalp Therapy</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Growth Programme</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Steam Treatment</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Protein Treatment</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hot Oil Infusion</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Deep Conditioning</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Scalp Therapy</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Growth Programme</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Steam Treatment</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Protein Treatment</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hot Oil Infusion</span>
+<section class="wrap prices" id="treatments">
+  <div class="prices-side">
+    <p class="eyebrow">Treatment menu</p>
+    <h2 class="h2">Every treatment, <em>explained.</em></h2>
+    <p class="small">Not sure what your hair needs? Message us and we'll recommend one. Prices in Pula.</p>
   </div>
-</div>
-
-<section class="treatments-grid-section" id="treatments">
-  <div class="reveal">
-    <p class="section-tag">Treatment Menu</p>
-    <h2 class="section-title">Every Treatment <em>Explained</em></h2>
-    <p class="section-sub">Not sure what your hair needs? WhatsApp us and we'll recommend the right treatment for your hair type and goals.</p>
+  <div class="prices-main">
+    <ul class="rows">
+<li class="row">
+  <div class="row-head"><h3 class="h3">Deep conditioning</h3><span class="amount">from P120</span></div>
+  <p>Intensive moisture for dry, brittle or over-processed hair, sealed in with heat.</p>
+  <ul class="ticks"><li>Restores softness</li><li>Reduces breakage</li><li>Adds shine</li></ul>
+  <div class="row-meta"><span>45 to 60 minutes · All hair types</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Deep%20conditioning." target="_blank" rel="noopener" aria-label="Book this treatment: Deep conditioning">Book this treatment</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Scalp therapy</h3><span class="amount">from P150</span></div>
+  <p>Exfoliation, massage and nourishing oil for dryness, itching, dandruff or buildup.</p>
+  <ul class="ticks"><li>Relieves flaking</li><li>Stimulates circulation</li><li>Clears buildup</li></ul>
+  <div class="row-meta"><span>30 to 45 minutes · All hair types</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Scalp%20therapy." target="_blank" rel="noopener" aria-label="Book this treatment: Scalp therapy">Book this treatment</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Protein treatment</h3><span class="amount">from P160</span></div>
+  <p>Rebuilds the hair's structure when it is weak, damaged or over-stretched.</p>
+  <ul class="ticks"><li>Restores strength</li><li>Reduces breakage</li><li>Smooths the cuticle</li></ul>
+  <div class="row-meta"><span>45 to 60 minutes · Damaged hair</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Protein%20treatment." target="_blank" rel="noopener" aria-label="Book this treatment: Protein treatment">Book this treatment</a></div>
+</li>
+<li class="row">
+  <div class="row-head"><h3 class="h3">Steam treatment</h3><span class="amount">from P180</span></div>
+  <p>Steam opens the cuticle so moisture and conditioner can get in deeply.</p>
+  <ul class="ticks"><li>Holds moisture</li><li>Softens and detangles</li><li>Helps products absorb</li></ul>
+  <div class="row-meta"><span>60 to 75 minutes · Natural hair</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Steam%20treatment." target="_blank" rel="noopener" aria-label="Book this treatment: Steam treatment">Book this treatment</a></div>
+</li>
+    </ul>
   </div>
-  <div class="treatments-grid">
-    <div class="treatment-card reveal">
-      <div class="tc-icon-wrap">💧</div>
-      <div class="tc-content">
-        <div class="tc-num">Treatment 01</div>
-        <h3>Deep Conditioning</h3>
-        <p>Intensive moisture restoration for dry, brittle, or over-processed hair. We apply a rich conditioning mask with heat to seal moisture deep into the hair shaft.</p>
-        <div class="tc-details">
-          <div class="tc-detail"><strong>45–60 min</strong>Duration</div>
-          <div class="tc-detail"><strong>from P120</strong>Price (BWP)</div>
-          <div class="tc-detail"><strong>All types</strong>Hair Type</div>
-        </div>
-        <div class="tc-benefits">
-          <div class="tc-benefit">Restores elasticity and softness</div>
-          <div class="tc-benefit">Reduces breakage and split ends</div>
-          <div class="tc-benefit">Adds shine and reduces frizz</div>
-        </div>
-        <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20Deep%20Conditioning%20treatment." target="_blank" class="tc-wa">💬 Book This Treatment</a>
-      </div>
+</section>
+
+<section class="band-petal">
+  <div class="wrap split">
+    <div class="collage">
+      <img class="collage-a" src="../assets/img/stylist-sectioning.jpg" alt="Stylist working through a client's hair" width="1400" height="933" loading="lazy">
+      <img class="collage-b" src="../assets/img/afro-pick.jpg" alt="Client styling her afro with a pink pick" width="1400" height="931" loading="lazy">
+      <div class="badge" aria-hidden="true">Three<br>months</div>
     </div>
-    <div class="treatment-card reveal">
-      <div class="tc-icon-wrap">🌿</div>
-      <div class="tc-content">
-        <div class="tc-num">Treatment 02</div>
-        <h3>Scalp Therapy</h3>
-        <p>Targeted scalp treatment to address dryness, itching, dandruff, or product buildup. Includes exfoliation, a stimulating massage, and nourishing scalp oil application.</p>
-        <div class="tc-details">
-          <div class="tc-detail"><strong>30–45 min</strong>Duration</div>
-          <div class="tc-detail"><strong>from P150</strong>Price (BWP)</div>
-          <div class="tc-detail"><strong>All types</strong>Hair Type</div>
-        </div>
-        <div class="tc-benefits">
-          <div class="tc-benefit">Relieves itching and flaking</div>
-          <div class="tc-benefit">Stimulates circulation for growth</div>
-          <div class="tc-benefit">Removes buildup from products</div>
-        </div>
-        <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20Scalp%20Therapy%20session." target="_blank" class="tc-wa">💬 Book This Treatment</a>
-      </div>
-    </div>
-    <div class="treatment-card reveal">
-      <div class="tc-icon-wrap">💪</div>
-      <div class="tc-content">
-        <div class="tc-num">Treatment 03</div>
-        <h3>Protein Treatment</h3>
-        <p>Rebuilds and reinforces the hair's structure for damaged, weak, or over-stretched hair. Fills gaps in the hair cuticle with protein to restore strength and elasticity.</p>
-        <div class="tc-details">
-          <div class="tc-detail"><strong>45–60 min</strong>Duration</div>
-          <div class="tc-detail"><strong>from P160</strong>Price (BWP)</div>
-          <div class="tc-detail"><strong>Damaged hair</strong>Hair Type</div>
-        </div>
-        <div class="tc-benefits">
-          <div class="tc-benefit">Reduces breakage significantly</div>
-          <div class="tc-benefit">Restores strength and body</div>
-          <div class="tc-benefit">Smooths and hardens the cuticle</div>
-        </div>
-        <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20Protein%20Treatment." target="_blank" class="tc-wa">💬 Book This Treatment</a>
-      </div>
-    </div>
-    <div class="treatment-card reveal">
-      <div class="tc-icon-wrap">♨️</div>
-      <div class="tc-content">
-        <div class="tc-num">Treatment 04</div>
-        <h3>Steam Treatment</h3>
-        <p>Opens the hair cuticle with steam to allow deep penetration of moisturising and conditioning agents. Especially effective for natural, high-porosity, or kinky hair textures.</p>
-        <div class="tc-details">
-          <div class="tc-detail"><strong>60–75 min</strong>Duration</div>
-          <div class="tc-detail"><strong>from P180</strong>Price (BWP)</div>
-          <div class="tc-detail"><strong>Natural hair</strong>Hair Type</div>
-        </div>
-        <div class="tc-benefits">
-          <div class="tc-benefit">Maximum moisture retention</div>
-          <div class="tc-benefit">Softens and detangles</div>
-          <div class="tc-benefit">Enhances product absorption</div>
-        </div>
-        <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20Steam%20Treatment." target="_blank" class="tc-wa">💬 Book This Treatment</a>
-      </div>
+    <div class="split-copy">
+      <h2 class="h2">The 3-month <em>growth</em> programme.</h2>
+      <p class="body">Monthly treatments, take-home products and progress tracking, from P700 for three months.</p>
+      <div class="facts">
+  <div class="fact"><h3 class="h3">Month 1: reset</h3><p>Scalp and hair assessment, deep conditioning and your product kit.</p></div>
+  <div class="fact"><h3 class="h3">Month 2: strengthen</h3><p>Protein treatment, scalp therapy and a growth oil routine at home.</p></div>
+  <div class="fact"><h3 class="h3">Month 3: maintain</h3><p>Steam treatment, progress photos and a long-term care plan.</p></div>
+</div>
+      <a class="btn" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20start%20the%203-month%20growth%20programme." target="_blank" rel="noopener">Start the programme</a>
     </div>
   </div>
 </section>
 
-<!-- GROWTH PROGRAMME -->
-<div class="programme-section">
-  <div class="programme-left reveal">
-    <p class="section-tag">Flagship Programme</p>
-    <h2 class="section-title">The 3-Month<br><em>Growth Programme</em></h2>
-    <p class="section-sub">Our most comprehensive offering — a structured 3-month programme combining monthly treatments, take-home products, and progress tracking for visible, lasting results.</p>
-    <div class="programme-steps">
-      <div class="prog-step">
-        <div class="prog-month">M1</div>
-        <div>
-          <h4>Assessment & Deep Reset</h4>
-          <p>Full scalp and hair assessment, deep conditioning session, and personalised product kit.</p>
-        </div>
-      </div>
-      <div class="prog-step">
-        <div class="prog-month">M2</div>
-        <div>
-          <h4>Strengthen & Nourish</h4>
-          <p>Protein treatment to rebuild strength, scalp therapy, and at-home growth oil application routine.</p>
-        </div>
-      </div>
-      <div class="prog-step">
-        <div class="prog-month">M3</div>
-        <div>
-          <h4>Growth & Maintain</h4>
-          <p>Steam treatment for maximum retention, final progress photos, and long-term maintenance plan.</p>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:2.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20start%20the%203-Month%20Growth%20Programme." target="_blank" class="btn-wa">💬 Start the Programme</a>
-      <span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--rose)">from P700 <small style="font-size:0.75rem;color:var(--muted);font-family:'DM Sans',sans-serif">/ 3 months</small></span>
-    </div>
+<section class="wrap stack" id="packages">
+  <div class="head"><p class="eyebrow">Packages</p><h2 class="h2">Choose your <em>pace.</em></h2></div>
+  <div class="cards">
+    <article class="card">
+      <h3 class="h3">Single session</h3>
+      <div><p class="amount">P120 to P180</p><p>per treatment</p></div>
+      <ul><li>Conditioning, scalp, protein or steam</li><li>30 to 75 minutes</li><li>Aftercare advice</li></ul>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Single%20session." target="_blank" rel="noopener">Book a session</a>
+    </article>
+    <article class="card dark">
+      <h3 class="h3">Growth programme</h3>
+      <div><p class="amount">P700</p><p>for 3 months</p></div>
+      <ul><li>3 monthly sessions</li><li>Take-home product kit</li><li>Progress photos</li><li>Personal care routine</li></ul>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Growth%20programme." target="_blank" rel="noopener">Start the programme</a>
+    </article>
+    <article class="card">
+      <h3 class="h3">Full spa treatment</h3>
+      <div><p class="amount">P380</p><p>per session</p></div>
+      <ul><li>Steam, protein and deep conditioning</li><li>Scalp massage</li><li>90 minutes</li></ul>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Full%20spa%20treatment." target="_blank" rel="noopener">Book a session</a>
+    </article>
   </div>
-  <div class="programme-right">
-    <img src="braided-cornrows-in-rows.png" alt="Growth Programme Results">
-    <div class="programme-badge">
-      <strong>3 Months</strong>
-      <span>Visible Results</span>
-    </div>
-  </div>
+</section>
+
+<section class="band-rule">
+  <div class="wrap stack">
+    <h2 class="h2">What we <em>use</em></h2>
+    <div class="facts ruled">
+  <div class="fact"><h3 class="h3">Coconut oil</h3><p>Helps reduce protein loss, adds moisture and improves shine.</p></div>
+  <div class="fact"><h3 class="h3">Castor oil</h3><p>Rich in ricinoleic acid, massaged in to care for the scalp.</p></div>
+  <div class="fact"><h3 class="h3">Raw honey</h3><p>A natural humectant that draws moisture into hair and scalp.</p></div>
 </div>
-
-<!-- BEFORE / AFTER -->
-<section class="ba-section">
-  <div class="reveal">
-    <p class="section-tag">Real Results</p>
-    <h2 class="section-title"><em>Transformations</em> That Speak</h2>
-    <p class="section-sub">Results from our Growth Programme clients — real hair, real results.</p>
-  </div>
-  <div class="ba-grid">
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-img"><img src="https://cse24-100.github.io/cse24-100/thinning.jpeg" alt="Before"><span class="ba-label">Before</span></div>
-        <div class="ba-img"><img src="https://cse24-100.github.io/cse24-100/thick.jpeg" alt="After"><span class="ba-label">After 3 months</span></div>
-      </div>
-      <div class="ba-info">
-        <h4>Growth Programme — Thinning to Thick</h4>
-        <p>Client started with significant thinning and scalp issues. After 3 months of treatment, visible density improvement.</p>
-      </div>
-    </div>
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-img"><img src="https://cse24-100.github.io/cse24-100/treat.jpeg" alt="Treatment"><span class="ba-label">During</span></div>
-        <div class="ba-img"><img src="https://cse24-100.github.io/cse24-100/lovehair.webp" alt="Result"><span class="ba-label">Result</span></div>
-      </div>
-      <div class="ba-info">
-        <h4>Deep Conditioning — Dry to Hydrated</h4>
-        <p>Single deep conditioning session transformed brittle, dry hair into soft, manageable, moisturised hair.</p>
-      </div>
-    </div>
   </div>
 </section>
+</main>
 
-<!-- INGREDIENTS -->
-<section class="ingredients-section">
-  <div class="reveal">
-    <p class="section-tag">What We Use</p>
-    <h2 class="section-title">Natural <em>Ingredients</em></h2>
-    <p class="section-sub">Every product we use in our treatments is selected for effectiveness and safety.</p>
-  </div>
-  <div class="ingredients-grid">
-    <div class="ingredient-card reveal">
-      <div class="ing-emoji">🥥</div>
-      <h4>Coconut Oil</h4>
-      <p>Penetrates the hair shaft to reduce protein loss, add moisture, and improve shine and manageability.</p>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <h2 class="h2">Give your hair <em>some care.</em></h2>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
-    <div class="ingredient-card reveal">
-      <div class="ing-emoji">🌱</div>
-      <h4>Castor Oil</h4>
-      <p>Rich in ricinoleic acid — stimulates scalp circulation to encourage faster, stronger hair growth.</p>
-    </div>
-    <div class="ingredient-card reveal">
-      <div class="ing-emoji">🍯</div>
-      <h4>Raw Honey</h4>
-      <p>A natural humectant that draws moisture into the hair and scalp, leaving hair soft and hydrated.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="treatments-pricing">
-  <div class="reveal">
-    <p class="section-tag">Investment</p>
-    <h2 class="section-title"><em>Treatment</em> Pricing</h2>
-    <p class="section-sub">All prices in Botswana Pula. WhatsApp us to confirm availability and book your session.</p>
-  </div>
-  <div class="pricing-cards-row">
-    <div class="p-card reveal">
-      <div class="p-card-tag">Essential</div>
-      <h3>Single Session</h3>
-      <div class="p-card-price">P120–P180</div>
-      <div class="p-card-unit">per treatment</div>
-      <div class="p-divider"></div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Deep conditioning or scalp therapy</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> 45–75 minutes</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Aftercare advice included</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20single%20treatment%20session." target="_blank" class="p-book-btn">💬 Book Session</a>
-    </div>
-    <div class="p-card featured reveal">
-      <div class="p-card-tag">Best Value</div>
-      <h3>Growth Programme</h3>
-      <div class="p-card-price">P700</div>
-      <div class="p-card-unit">for 3 months</div>
-      <div class="p-divider"></div>
-      <div class="p-card-feature"><span class="p-check">✦</span> 3 monthly treatment sessions</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Take-home product kit included</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Progress photos & tracking</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Personalised care routine</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20start%20the%203-Month%20Growth%20Programme." target="_blank" class="p-book-btn">💬 Start Programme</a>
-    </div>
-    <div class="p-card reveal">
-      <div class="p-card-tag">Premium</div>
-      <h3>Full Spa Treatment</h3>
-      <div class="p-card-price">P380</div>
-      <div class="p-card-unit">per session</div>
-      <div class="p-divider"></div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Steam + protein + deep condition</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> Scalp massage included</div>
-      <div class="p-card-feature"><span class="p-check">✦</span> 90-minute full experience</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20the%20Full%20Spa%20Treatment." target="_blank" class="p-book-btn">💬 Book Session</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="../index.html" class="nav-logo">Botho Hair Boutique</a>
-      <p>Premium hair care services in Gaborone. Expert plaiting, treatments, and growth products.</p>
-      <a href="https://wa.me/26700000000" target="_blank" class="footer-wa-link">💬 Chat With Us</a>
-    </div>
-    <div><h5>Services</h5><ul>
-      <li><a href="plaiting.html">Plaiting Services</a></li>
-      <li><a href="treatments.html">Hair Treatments</a></li>
-      <li><a href="products.html">Hair Products</a></li>
-    </ul></div>
-    <div><h5>Navigate</h5><ul>
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../services.html">All Services</a></li>
-      <li><a href="../index.html#faq">FAQ</a></li>
-    </ul></div>
-    <div class="footer-contact"><h5>Find Us</h5>
-      <p>📍 Gaborone, Botswana</p>
-      <p style="margin-top:0.5rem">💬 +267 00 000 000</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Botho Hair Boutique. All rights reserved.</p>
-    <div class="footer-social">
-      <a href="#" class="social-btn">fb</a><a href="#" class="social-btn">ig</a>
-      <a href="https://wa.me/26700000000" target="_blank" class="social-btn">wa</a>
+    <p class="wordmark" aria-hidden="true">BOTHO</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../services.html">All services</a>
+      <a href="../services/plaiting.html">Plaiting</a>
+      <a href="../services/treatments.html">Treatments</a>
+      <a href="../services/products.html">Products</a>
+    </nav>
+    <div class="footer-base">
+      <span>© 2026 Botho Hair Boutique, Gaborone</span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>
 </footer>
-
-<a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20treatment." target="_blank" class="floating-wa">💬</a>
-
-<script>
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').style.boxShadow = window.scrollY > 50 ? '0 4px 24px rgba(26,20,16,0.08)' : 'none';
-  });
-  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); } });
-  }, { threshold: 0.08 });
-  reveals.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.1}s`; observer.observe(el); });
-</script>
 </body>
 </html>

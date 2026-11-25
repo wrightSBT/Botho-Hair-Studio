@@ -3,543 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Botho Hair Boutique — Premium Hair Care in Gaborone</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="../shared.css">
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<title>Botho Hair Boutique | Plaiting and hair care in Gaborone</title>
+<meta name="description" content="Neat plaiting, growth treatments and hair products for every texture in Gaborone. Book with one WhatsApp message.">
+<meta name="theme-color" content="#FFF8F5">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
 </head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
+<header class="header">
+  <a class="brand" href="#top" aria-label="Botho Hair Boutique, home">
+    <svg width="30" height="36" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 0 L52.2 5 L57 7 L52.2 9 L50 14 L47.8 9 L43 7 L47.8 5 Z" fill="#231F20"/><path d="M14 120 V54 A36 36 0 0 1 86 54 V120 Z" fill="#231F20"/><g fill="#FFF8F5"><ellipse cx="44" cy="50" rx="7" ry="13" transform="rotate(-32 44 50)"/><ellipse cx="56" cy="64" rx="7" ry="13" transform="rotate(32 56 64)"/><ellipse cx="44" cy="78" rx="7" ry="13" transform="rotate(-32 44 78)"/><ellipse cx="56" cy="92" rx="7" ry="13" transform="rotate(32 56 92)"/></g></svg>
+    <span class="brand-text"><span class="brand-name">BOTHO</span><span class="brand-sub">hair boutique</span></span>
+  </a>
+  <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Our work</a>
+    <a href="#prices">Prices</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+  </nav>
+</header>
 
-<!-- NAV -->
-<!-- NAV -->
-<nav id="navbar">
-  <a href="index.html" class="nav-logo">Botho Hair Boutique</a>
-  <ul class="nav-links">
-    <li><a href="services.html">Services</a></li>
-    <li><a href="services/plaiting.html">Plaiting</a></li>
-    <li><a href="services/treatments.html">Treatments</a></li>
-    <li><a href="services/products.html">Products</a></li>
-    <li><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" class="nav-cta">Book Now</a></li>
-  </ul>
-  <button class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="services.html">All Services</a>
-  <a href="services/plaiting.html">Plaiting</a>
-  <a href="services/treatments.html">Treatments</a>
-  <a href="services/products.html">Products</a>
-  <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book." target="_blank">Book on WhatsApp</a>
-</div>
-
-<!-- HERO -->
+<main id="main">
 <section class="hero">
-  <div class="hero-left">
-    <p class="hero-tag">Premium Hair Boutique · Gaborone, Botswana</p>
-    <h1 class="hero-h1">Hair Care That<br><em>Elevates</em><br>Your Beauty</h1>
-    <p class="hero-sub">Expert plaiting, growth treatments, and hair care services — tailored for every texture, delivered with care.</p>
-    <div class="hero-actions">
-      <a href="https://wa.me/26700000000?text=Hi%20Botho%20Hair%20Boutique!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="btn-primary">
-        💬 Book on WhatsApp
-      </a>
-      <a href="#services" class="btn-ghost">View Services →</a>
-    </div>
+  <div class="hero-copy">
+    <p class="eyebrow rise">Hair boutique in Gaborone</p>
+    <h1 class="display rise d1"><span>Your crown,</span> <em>cared for.</em></h1>
+    <p class="lead rise d2">Neat plaiting, growth treatments and hair products for every texture. Booking takes one WhatsApp message.</p>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a><a href="#prices">See prices</a></div>
   </div>
-  <div class="hero-right">
-    <div class="hero-img-stack">
-      <img src="https://cse24-100.github.io/cse24-100/index.html/growth.jpg" alt="Hair Care" class="active">
-      <img src="https://cse24-100.github.io/cse24-100/index.html/second.webp" alt="Plaiting">
-      <img src="https://cse24-100.github.io/cse24-100/index.html/hair-salon.avif" alt="Styles">
+  <div class="hero-art rise d1">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <img class="hero-main" src="assets/img/hero-comb.jpg" alt="Smiling client with natural hair and a pink comb" width="1400" height="931" fetchpriority="high">
+    <img class="hero-snap" src="assets/img/cornrows-sage.jpg" alt="Fresh cornrows on a client in the salon chair" width="933" height="1400" loading="lazy">
+    <div class="seal" aria-hidden="true">
+      <svg class="spin" width="160" height="160" viewBox="0 0 160 160">
+        <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+        <text fill="#F2C9B8" font-family="Outfit, sans-serif" font-size="11" letter-spacing="3"><textPath href="#ring" textLength="360" lengthAdjust="spacing">BRAIDS ✦ TREATMENTS ✦ GROWTH CARE ✦ GABORONE ✦</textPath></text>
+      </svg>
+      <svg width="40" height="48" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 0 L52.2 5 L57 7 L52.2 9 L50 14 L47.8 9 L43 7 L47.8 5 Z" fill="#F2C9B8"/><path d="M14 120 V54 A36 36 0 0 1 86 54 V120 Z" fill="#F2C9B8"/><g fill="#231F20"><ellipse cx="44" cy="50" rx="7" ry="13" transform="rotate(-32 44 50)"/><ellipse cx="56" cy="64" rx="7" ry="13" transform="rotate(32 56 64)"/><ellipse cx="44" cy="78" rx="7" ry="13" transform="rotate(-32 44 78)"/><ellipse cx="56" cy="92" rx="7" ry="13" transform="rotate(32 56 92)"/></g></svg>
     </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-caption">
-      <p>Currently Booking</p>
-      <strong>All Services Available</strong>
-    </div>
+    <svg class="star star-a" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg>
+    <svg class="star star-b" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-bar">
-  <div class="marquee-track">
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Expert Plaiting</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hair Growth Treatments</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hair Products</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Book via WhatsApp</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Pain-Free Styling</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Gaborone's Finest</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Expert Plaiting</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hair Growth Treatments</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Hair Products</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Book via WhatsApp</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Pain-Free Styling</span>
-    <span class="marquee-item"><span class="marquee-dot">✦</span> Gaborone's Finest</span>
-  </div>
-</div>
+<div class="marquee"><div class="track"><ul><li>Box braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Cornrows<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Fulani braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Deep conditioning<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Growth programme<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Scalp care<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul><ul aria-hidden="true"><li>Box braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Cornrows<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Fulani braids<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Deep conditioning<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Growth programme<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li><li>Scalp care<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg></li></ul></div></div>
 
-<!-- SERVICES -->
-<section class="services-section" id="services">
-  <div class="services-header reveal">
-    <div>
-      <p class="section-tag">What We Offer</p>
-      <h2 class="section-title">Our <em>Signature</em><br>Services</h2>
-    </div>
-    <a href="https://wa.me/26700000000?text=Hi!%20I'd%20like%20to%20know%20more%20about%20your%20services." target="_blank" class="btn-primary">View All Services</a>
+<section class="wrap trio" id="services">
+  <div class="trio-intro">
+    <h2 class="h2">Three things we do, <em>properly.</em></h2>
+    <p class="body">Every service starts with a chat about your hair, your schedule and what you want it to look like in four weeks.</p>
+    <a class="link" href="#prices">See the full price list</a>
   </div>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-num">01</div>
-      <div class="service-icon"><i class="fa-solid fa-person-dress"></i></div>
-      <h3>Expert Plaiting</h3>
-      <p>From sleek cornrows to intricate box braids and fulani styles — our expert stylists create neat, long-lasting plaits tailored to your preference.</p>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" class="service-wa">Book This Service →</a>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">02</div>
-      <div class="service-icon"><i class="fa-brands fa-pagelines"></i></div>
-      <h3>Hair Growth Products</h3>
-      <p>Exclusive products formulated to promote healthy growth, restore vitality, and strengthen every strand from root to tip.</p>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20know%20about%20your%20hair%20growth%20products." target="_blank" class="service-wa">Shop Products →</a>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-num">03</div>
-      <div class="service-icon"><i class="fa-solid fa-bottle-droplet"></i></div>
-      <h3>Hair Treatments</h3>
-      <p>Revitalize and restore with our specialized hair treatments — crafted for every hair type. Leave feeling refreshed, strong, and beautiful.</p>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" class="service-wa">Book Treatment →</a>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="howitworks" id="how">
-  <div class="reveal">
-    <p class="section-tag">Simple Process</p>
-    <h2 class="section-title">How to Book in<br><em>4 Easy Steps</em></h2>
-    <p class="section-sub">No long forms, no back-and-forth. Just message us on WhatsApp and we'll handle the rest.</p>
-  </div>
-  <div class="steps-row">
-    <div class="step reveal">
-      <div class="step-circle">1</div>
-      <h4>Message Us</h4>
-      <p>Send us a WhatsApp message — tell us what service you need and your preferred date.</p>
-      <span class="step-wa-badge"><i class="fa-brands fa-whatsapp"></i> WhatsApp</span>
-    </div>
-    <div class="step reveal">
-      <div class="step-circle">2</div>
-      <h4>Pick Your Style</h4>
-      <p>Browse our gallery or describe your dream look — we'll suggest the best option for you.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-circle">3</div>
-      <h4>Confirm & Arrive</h4>
-      <p>We confirm your slot, send the address, and prepare everything for your arrival.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-circle">4</div>
-      <h4>Leave Glowing</h4>
-      <p>Walk out with stunning hair and a smile. Share your look and tag us on Facebook!</p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials-section" id="reviews">
-  <div class="reveal">
-    <p class="section-tag">Client Love</p>
-    <h2 class="section-title">What Our<br><em>Clients Say</em></h2>
-  </div>
-  <div class="testimonials-grid">
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <blockquote>"I love my braids! They are neat and lasted for weeks! The whole experience was so relaxing — Glow Studio is my go-to now."</blockquote>
-      <div class="testimonial-author">
-        <div class="testimonial-avatar">A</div>
-        <div>
-          <div class="testimonial-name">Amanda M.</div>
-          <div class="testimonial-service">Braiding Service</div>
-        </div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <blockquote>"Best salon experience in Gaborone! My hair looks absolutely amazing and they were so professional throughout. Highly recommend!"</blockquote>
-      <div class="testimonial-author">
-        <div class="testimonial-avatar">J</div>
-        <div>
-          <div class="testimonial-name">Jessica K.</div>
-          <div class="testimonial-service">Full Styling</div>
-        </div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <blockquote>"Very professional service. After 3 months using the growth products, look at the incredible results — my hair feels thicker and stronger!"</blockquote>
-      <div class="testimonial-author">
-        <div class="testimonial-avatar">T</div>
-        <div>
-          <div class="testimonial-name">Tumi S.</div>
-          <div class="testimonial-service">Hair Growth Treatment</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BEFORE / AFTER -->
-<section class="ba-section">
-  <div class="reveal">
-    <p class="section-tag">Real Results</p>
-    <h2 class="section-title"><em>Transformations</em><br>That Speak</h2>
-  </div>
-  <div class="ba-grid">
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-img-wrap">
-          <img src="Before Hair Transformation.png" alt="Before Treatment">
-          <span class="ba-label">Before</span>
-        </div>
-        <div class="ba-img-wrap">
-          <img src="medium-shot-smiley-woman-with-pink-brush.jpg" alt="After Treatment">
-          <span class="ba-label">After</span>
-        </div>
-      </div>
-      <div class="ba-card-info">
-        <h4>Hair Growth Treatment</h4>
-        <p>3-month growth & strengthening programme — visible results guaranteed</p>
-      </div>
-    </div>
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-img-wrap">
-          <img src="braided-cornrows-in-rows.png" alt="Braids">
-          <span class="ba-label">Braids</span>
-        </div>
-        <div class="ba-img-wrap">
-          <img src="young-woman-getting-her-hair-done-beauty-salon.jpg" alt="Fulani">
-          <span class="ba-label">Fulani Style</span>
-        </div>
-      </div>
-      <div class="ba-card-info">
-        <h4>Signature Plaiting Styles</h4>
-        <p>From classic cornrows to statement fulani braids — we perfect every style</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="pricing-section" id="pricing">
-  <div class="pricing-header reveal">
-    <p class="section-tag">Investment</p>
-    <h2 class="section-title">Simple, <em>Transparent</em><br>Pricing</h2>
-    <p class="section-sub">All prices in Botswana Pula. WhatsApp us to confirm current pricing and availability.</p>
-  </div>
-  <div class="pricing-tabs reveal">
-    <button class="pricing-tab active" onclick="showPricing('plaiting')">Plaiting</button>
-    <button class="pricing-tab" onclick="showPricing('treatments')">Treatments</button>
-    <button class="pricing-tab" onclick="showPricing('products')">Products</button>
-  </div>
-
-  <div class="pricing-grid active" id="pricing-plaiting">
-    <div class="pricing-card">
-      <div class="pricing-service">Starter</div>
-      <div class="pricing-name">Cornrows</div>
-      <div class="pricing-price">P150</div>
-      <div class="pricing-unit">and up</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Neat & clean finish</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Various sizes available</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 2–3 hours</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20Cornrows." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-    <div class="pricing-card featured">
-      <div class="featured-tag">Most Popular</div>
-      <div class="pricing-service">Signature Style</div>
-      <div class="pricing-name">Box Braids</div>
-      <div class="pricing-price">P350</div>
-      <div class="pricing-unit">and up</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> All sizes & lengths</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Extensions included</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Lasts 4–6 weeks</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20Box%20Braids." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-    <div class="pricing-card">
-      <div class="pricing-service">Statement</div>
-      <div class="pricing-name">Fulani Braids</div>
-      <div class="pricing-price">P450</div>
-      <div class="pricing-unit">and up</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Intricate patterns</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Beads & accessories</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Premium finish</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20Fulani%20Braids." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-  </div>
-
-  <div class="pricing-grid" id="pricing-treatments">
-    <div class="pricing-card">
-      <div class="pricing-service">Restore</div>
-      <div class="pricing-name">Deep Conditioning</div>
-      <div class="pricing-price">P120</div>
-      <div class="pricing-unit">per session</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Moisture restoration</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Scalp massage</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 45–60 minutes</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20Deep%20Conditioning%20treatment." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-    <div class="pricing-card featured">
-      <div class="featured-tag">Best Value</div>
-      <div class="pricing-service">Grow & Strengthen</div>
-      <div class="pricing-name">Growth Programme</div>
-      <div class="pricing-price">P280</div>
-      <div class="pricing-unit">per month</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Monthly treatment</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Growth product included</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Progress tracking</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20start%20the%20Growth%20Programme." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-    <div class="pricing-card">
-      <div class="pricing-service">Premium</div>
-      <div class="pricing-name">Full Spa Treatment</div>
-      <div class="pricing-price">P380</div>
-      <div class="pricing-unit">per session</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Full hair & scalp treatment</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Steam treatment</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 90-minute session</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20book%20the%20Full%20Spa%20Treatment." target="_blank" class="pricing-wa">Book Now</a>
-    </div>
-  </div>
-
-  <div class="pricing-grid" id="pricing-products">
-    <div class="pricing-card">
-      <div class="pricing-service">Daily Care</div>
-      <div class="pricing-name">Growth Oil</div>
-      <div class="pricing-price">P95</div>
-      <div class="pricing-unit">per bottle</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Natural ingredients</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Stimulates follicles</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 60ml bottle</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20order%20the%20Growth%20Oil." target="_blank" class="pricing-wa">Order Now</a>
-    </div>
-    <div class="pricing-card featured">
-      <div class="featured-tag">Best Seller</div>
-      <div class="pricing-service">Complete Kit</div>
-      <div class="pricing-name">Growth Bundle</div>
-      <div class="pricing-price">P220</div>
-      <div class="pricing-unit">full kit</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Oil + Shampoo + Mask</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 12-week supply</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Free delivery in Gaborone</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20order%20the%20Growth%20Bundle." target="_blank" class="pricing-wa">Order Now</a>
-    </div>
-    <div class="pricing-card">
-      <div class="pricing-service">Treatment</div>
-      <div class="pricing-name">Deep Repair Mask</div>
-      <div class="pricing-price">P110</div>
-      <div class="pricing-unit">per jar</div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> Intensive repair</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> All hair types</div>
-      <div class="pricing-feature"><span class="pricing-check">✦</span> 250ml jar</div>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho!%20I'd%20like%20to%20order%20the%20Deep%20Repair%20Mask." target="_blank" class="pricing-wa">Order Now</a>
-    </div>
-  </div>
-</section>
-
-<!-- BOOK CTA -->
-<div class="book-cta" id="book">
-  <div class="book-cta-left">
-    <p class="section-tag">Ready to Transform?</p>
-    <h2 class="section-title">Book Your<br><em>Appointment</em><br>Today</h2>
-    <p class="book-cta-sub">No forms, no waiting. Just send us a WhatsApp message and we'll get your appointment sorted in minutes.</p>
-    <a href="https://wa.me/26700000000?text=Hi%20Botho%20Hair%20Boutique!%20I'd%20like%20to%20book%20an%20appointment.%20Can%20you%20help%20me?" target="_blank" class="wa-main-btn">
-      <i class="fa-brands fa-whatsapp"></i> Message Us on WhatsApp
+  <img class="trio-img" src="assets/img/braids-client.jpg" alt="Client with long box braids in the salon chair" width="933" height="1400" loading="lazy">
+  <div class="trio-list">
+    <a class="entry" href="services/plaiting.html">
+      <div class="entry-head"><h3 class="h3">Plaiting</h3><span class="price">from P150</span></div>
+      <p>Cornrows, box braids and Fulani styles. Neat parts, gentle tension, made to last weeks.</p>
+    </a>
+    <a class="entry" href="services/treatments.html">
+      <div class="entry-head"><h3 class="h3">Treatments</h3><span class="price">from P120</span></div>
+      <p>Deep conditioning, scalp care and a monthly growth programme with check-ins.</p>
+    </a>
+    <a class="entry" href="services/products.html">
+      <div class="entry-head"><h3 class="h3">Products</h3><span class="price">from P75</span></div>
+      <p>The growth products we use in the chair, so your routine keeps going at home.</p>
     </a>
   </div>
-  <div class="book-cta-right">
-    <div class="wa-card">
-      <div class="wa-card-header">
-        <div class="wa-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <div>
-          <div class="wa-card-brand">Glow Studio</div>
-          <div class="wa-card-handle">Typically replies in minutes</div>
-        </div>
-      </div>
-      <div class="wa-message">
-        Hi! Welcome to Glow Studio 👋<br><br>
-        What can we help you with today?
-      </div>
-      <div class="wa-time">Now</div>
-      <div class="wa-reply-btns">
-        <button class="wa-reply-btn" onclick="openWA('I%20want%20to%20book%20a%20plaiting%20session')">💇‍♀️ Book Plaiting</button>
-        <button class="wa-reply-btn" onclick="openWA('I%20want%20to%20book%20a%20hair%20treatment')">✨ Book Treatment</button>
-        <button class="wa-reply-btn" onclick="openWA('I%20want%20to%20order%20hair%20products')">🌿 Order Products</button>
-        <button class="wa-reply-btn" onclick="openWA('I%20have%20a%20question%20about%20your%20services')">💬 Ask a Question</button>
-      </div>
-    </div>
-  </div>
-</div>
+</section>
 
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="reveal">
-    <p class="section-tag">Questions</p>
-    <h2 class="section-title">Frequently<br><em>Asked</em> Questions</h2>
-  </div>
-  <div class="faq-grid">
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How long do braids last? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">With proper care, our braids typically last 4–8 weeks. Box braids and cornrows can last up to 6 weeks. We'll advise on aftercare during your appointment.</div>
+<section class="band-petal">
+  <div class="wrap split">
+    <div class="collage">
+      <img class="collage-a" src="assets/img/stylist-sectioning.jpg" alt="Stylist sectioning a client's natural hair" width="1400" height="933" loading="lazy">
+      <img class="collage-b" src="assets/img/afro-care.jpg" alt="Woman caring for her natural afro hair" width="1400" height="933" loading="lazy">
+      <div class="badge" aria-hidden="true">No pulling,<br>no pain</div>
     </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Do I need to bring my own hair? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">No need — we supply extensions for most styles. Just let us know your preferred length and colour when booking on WhatsApp.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Is the plaiting painful? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">We specialise in pain-free styling. We never pull too tight and always check your comfort throughout the session.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How do I book an appointment? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Simply WhatsApp us! Tell us which service you want, your preferred date and time, and we'll confirm your slot quickly — usually within minutes.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">Do you deliver hair products? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Yes! We offer free delivery within Gaborone for orders over P150. WhatsApp us your order and address and we'll arrange delivery.</div>
-    </div>
-    <div class="faq-item" onclick="toggleFaq(this)">
-      <div class="faq-q">How long does a treatment session take? <span class="faq-toggle">+</span></div>
-      <div class="faq-a">Treatment sessions range from 45 minutes (deep conditioning) to 90 minutes (full spa treatment). We'll give you an exact time when booking.</div>
+    <div class="split-copy">
+      <h2 class="h2">Gentle on your scalp. <em>Precise</em> in every part.</h2>
+      <p class="body">We prep your hair before every style, plait without pulling, and tell you how to look after it once you leave.</p>
+      <a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="#" class="nav-logo">Glow Studio</a>
-      <p>Premium hair care services in Gaborone. Expert plaiting, treatments, and growth products for every hair type.</p>
-      <a href="https://wa.me/26700000000?text=Hi%20Botho%20Hair%20Boutique!" target="_blank" class="footer-wa-link"><i class="fa-brands fa-whatsapp"></i> Chat With Us</a>
+<section class="band-dark">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="wrap stack">
+    <div class="head"><p class="eyebrow">How booking works</p><h2 class="h2 h2-large"><em>One message.</em> That's it.</h2></div>
+    <ol class="steps">
+      <li><span class="num">1</span><strong>Message us</strong><span>Say which service you want and when.</span></li>
+      <li><span class="num">2</span><strong>Send your look</strong><span>A photo or a description. We'll suggest what suits your hair.</span></li>
+      <li><span class="num">3</span><strong>Confirm your slot</strong><span>We confirm the time and price, and send the address.</span></li>
+      <li><span class="num">4</span><strong>Sit back</strong><span>Arrive, relax, and leave with hair you love.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap stack" id="work">
+  <div class="head-row">
+    <h2 class="h2">Fresh from <em>the chair</em></h2>
+    <a class="link" href="https://facebook.com/" target="_blank" rel="noopener">More on Facebook</a>
+  </div>
+  <div class="bento">
+    <img class="b1" src="assets/img/cornrows-stripes.jpg" alt="Client fixing her fresh cornrows" width="933" height="1400" loading="lazy">
+    <img class="b2" src="assets/img/braiding.jpg" alt="Stylist plaiting long box braids" width="1400" height="933" loading="lazy">
+    <img class="b3" src="assets/img/cornrows-maroon.jpg" alt="Client showing finished cornrows in the salon" width="933" height="1400" loading="lazy">
+    <img class="b4" src="assets/img/afro-pick.jpg" alt="Client styling her afro with a pink pick" width="1400" height="931" loading="lazy">
+    <img class="b5" src="assets/img/products-blush.jpg" alt="Hair care products on a blush background" width="1400" height="934" loading="lazy">
+  </div>
+</section>
+
+<section class="band-petal reviews" id="reviews">
+  <img class="float float-a" src="assets/img/afro-styling.jpg" alt="" width="1400" height="933" loading="lazy">
+  <img class="float float-b" src="assets/img/wash-basins.jpg" alt="" width="1400" height="934" loading="lazy">
+  <svg class="star float-star" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z"/></svg>
+  <div class="reviews-inner">
+    <h2>What clients tell us</h2>
+    <div class="quotes" aria-live="polite">
+      <blockquote><p>“My braids were neat and lasted for weeks. The whole visit was so relaxing.”</p><footer>Amanda M., box braids</footer></blockquote>
+      <blockquote hidden><p>“Three months on the growth programme and my hair feels thicker and stronger.”</p><footer>Tumi S., growth programme</footer></blockquote>
+      <blockquote hidden><p>“Professional from start to finish. My hair has never looked this good.”</p><footer>Jessica K., full styling</footer></blockquote>
     </div>
-    <div>
-      <h5>Services</h5>
-      <ul>
-        <li><a href="https://wa.me/26700000000?text=Book%20Plaiting" target="_blank">Plaiting Services</a></li>
-        <li><a href="https://wa.me/26700000000?text=Book%20Treatment" target="_blank">Hair Treatments</a></li>
-        <li><a href="https://wa.me/26700000000?text=Order%20Products" target="_blank">Hair Products</a></li>
-        <li><a href="https://wa.me/26700000000?text=Growth%20Programme" target="_blank">Growth Programme</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>Quick Links</h5>
-      <ul>
-        <li><a href="#services">Our Services</a></li>
-        <li><a href="#how">How to Book</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div class="footer-contact">
-      <h5>Find Us</h5>
-      <p><i class="fa-solid fa-location-dot"></i> Gaborone, Botswana</p>
-      <p style="margin-top:0.5rem"><i class="fa-brands fa-whatsapp"></i> WhatsApp<br>+267 00 000 000</p>
-      <p style="margin-top:0.5rem"><i class="fa-brands fa-facebook"></i> Facebook<br>Glow Studio</p>
+    <div class="stepper">
+      <button type="button" class="round" data-prev aria-label="Previous review">←</button>
+      <span class="count">1 / 3</span>
+      <button type="button" class="round solid" data-next aria-label="Next review">→</button>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2025 Glow Studio. All rights reserved.</p>
-    <div class="footer-social">
-      <a href="#" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
-      <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://wa.me/26700000000" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+</section>
+
+<section class="wrap prices" id="prices">
+  <div class="prices-side">
+    <p class="eyebrow">Price list</p>
+    <h2 class="h2">Know the price <em>before</em> you message.</h2>
+    <div class="pills" role="group" aria-label="Price categories" data-tabs="home"><button type="button" class="pill" data-tab="plaiting" aria-pressed="true">Plaiting</button><button type="button" class="pill" data-tab="treatments" aria-pressed="false">Treatments</button><button type="button" class="pill" data-tab="products" aria-pressed="false">Products</button></div>
+    <p class="small">Prices in Pula. We confirm your exact price before you book.</p>
+  </div>
+  <div class="prices-main" data-group="home">
+    <ul class="rows">
+<li class="row" data-panel="plaiting">
+  <div class="row-head"><h3 class="h3">Cornrows</h3><span class="amount">from P150</span></div>
+  <p>Neat, clean finish in a range of sizes. About 2 to 3 hours.</p>
+</li>
+<li class="row" data-panel="plaiting">
+  <div class="row-head"><h3 class="h3">Box braids</h3><span class="amount">from P350</span></div>
+  <p>Our most booked style. All sizes and lengths, extensions included. Lasts 4 to 6 weeks.</p>
+</li>
+<li class="row" data-panel="plaiting">
+  <div class="row-head"><h3 class="h3">Fulani braids</h3><span class="amount">from P450</span></div>
+  <p>Patterned parts with beads and accessories.</p>
+</li>
+<li class="row" data-panel="treatments" hidden>
+  <div class="row-head"><h3 class="h3">Deep conditioning</h3><span class="amount">P120</span></div>
+  <p>Moisture treatment with a scalp massage. 45 to 60 minutes.</p>
+</li>
+<li class="row" data-panel="treatments" hidden>
+  <div class="row-head"><h3 class="h3">Growth programme</h3><span class="amount">P280 a month</span></div>
+  <p>Monthly treatment, growth product included, with progress check-ins.</p>
+</li>
+<li class="row" data-panel="treatments" hidden>
+  <div class="row-head"><h3 class="h3">Full spa treatment</h3><span class="amount">P380</span></div>
+  <p>Steam, protein and deep conditioning with a scalp massage. 90 minutes.</p>
+</li>
+<li class="row" data-panel="products" hidden>
+  <div class="row-head"><h3 class="h3">Growth oil</h3><span class="amount">P95</span></div>
+  <p>Natural oils to nourish the scalp and support growth. 60ml bottle.</p>
+</li>
+<li class="row" data-panel="products" hidden>
+  <div class="row-head"><h3 class="h3">Growth bundle</h3><span class="amount">P220</span></div>
+  <p>Growth oil, repair mask and shampoo. A 12-week supply.</p>
+</li>
+<li class="row" data-panel="products" hidden>
+  <div class="row-head"><h3 class="h3">Deep repair mask</h3><span class="amount">P110</span></div>
+  <p>Weekly intensive moisture for dry or over-processed hair. 250ml jar.</p>
+</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band-rule" id="faq">
+  <div class="wrap stack">
+    <h2 class="h2">Good to know</h2>
+    <div class="facts">
+  <div class="fact"><h3 class="h3">How long does plaiting take?</h3><p>Cornrows take 2 to 3 hours. Box braids and Fulani styles take longer, depending on size and length. We'll give you a time when you book.</p></div>
+  <div class="fact"><h3 class="h3">Do I bring my own hair?</h3><p>No need for most styles, we supply extensions. Tell us your preferred length and colour when you book.</p></div>
+  <div class="fact"><h3 class="h3">Do you deliver products?</h3><p>Yes, within Gaborone. Delivery is free on orders over P150 and P25 for smaller orders.</p></div>
+  <div class="fact"><h3 class="h3">Is plaiting painful?</h3><p>It should not be. We never pull too tight and we check your comfort throughout.</p></div>
+</div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <h2 class="h2">Ready for your <em>next look?</em></h2>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+    </div>
+    <p class="wordmark" aria-hidden="true">BOTHO</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="services.html">All services</a>
+      <a href="services/plaiting.html">Plaiting</a>
+      <a href="services/treatments.html">Treatments</a>
+      <a href="services/products.html">Products</a>
+    </nav>
+    <div class="footer-base">
+      <span>© 2026 Botho Hair Boutique, Gaborone</span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>
 </footer>
-
-<!-- FLOATING WA -->
-<a href="https://wa.me/26700000000?text=Hi%20Botho%20Hair%20Boutique!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="floating-wa" title="Book on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-
-<script>
-  // Hero image slideshow
-  const imgs = document.querySelectorAll('.hero-img-stack img');
-  let current = 0;
-  setInterval(() => {
-    imgs[current].classList.remove('active');
-    current = (current + 1) % imgs.length;
-    imgs[current].classList.add('active');
-  }, 4000);
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), 100);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
-  // Stagger child reveals in grids
-  document.querySelectorAll('.services-grid, .testimonials-grid, .steps-row, .ba-grid').forEach(grid => {
-    grid.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = `${i * 0.1}s`;
-    });
-  });
-
-  // Mobile nav toggle
-  function toggleMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const btn = document.querySelector('.nav-hamburger');
-    menu.classList.toggle('open');
-    btn.classList.toggle('open');
-  }
-
-  // Close mobile menu when a link is clicked
-  document.querySelectorAll('#mobileMenu a').forEach(link => {
-    link.addEventListener('click', () => {
-      const menu = document.getElementById('mobileMenu');
-      const btn = document.querySelector('.nav-hamburger');
-      menu.classList.remove('open');
-      btn.classList.remove('open');
-    });
-  });
-
-  // Pricing tabs
-  function showPricing(tab) {
-    document.querySelectorAll('.pricing-grid').forEach(g => g.classList.remove('active'));
-    document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
-    document.getElementById('pricing-' + tab).classList.add('active');
-    event.target.classList.add('active');
-  }
-
-  // FAQ toggle
-  function toggleFaq(item) {
-    item.classList.toggle('open');
-  }
-
-  // WhatsApp quick replies
-  function openWA(message) {
-    window.open(`https://wa.me/26700000000?text=${message}`, '_blank');
-  }
-
-  // Nav scroll effect
-  window.addEventListener('scroll', () => {
-    document.querySelector('nav').style.boxShadow = 
-      window.scrollY > 50 ? '0 4px 24px rgba(26,20,16,0.08)' : 'none';
-  });
-</script>
 </body>
 </html>
