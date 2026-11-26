@@ -10,7 +10,9 @@
 <link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="../catalogue.js" defer></script>
 <script src="../site.js" defer></script>
+<script src="../enquiry.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +24,13 @@
   </a>
   <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="../services.html" aria-current="page">Services</a>
-    <a href="../index.html#work">Our work</a>
-    <a href="../index.html#prices">Prices</a>
-    <a href="../index.html#faq">FAQ</a>
-    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a href="../services.html">Services</a>
+    <a href="../services/products.html" aria-current="page">Products</a>
+    <a href="../work.html">Our work</a>
+    <a href="../prices.html">Prices</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../contact.html">Contact</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener" data-enquire="order">Order on WhatsApp</a>
   </nav>
 </header>
 
@@ -36,7 +40,7 @@
     <nav class="crumbs rise" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
     <h1 class="display rise d1"><span>Salon care,</span> <em>at home.</em></h1>
     <p class="lead rise d2">Products chosen for natural, textured and protectively styled hair. Order on WhatsApp.</p>
-    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener">Order on WhatsApp</a><a href="#shop">Browse products</a></div>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener" data-enquire="order">Order on WhatsApp</a><a href="#shop">Browse products</a></div>
   </div>
   <div class="hero-art rise d1">
     <div class="blob" aria-hidden="true"></div>
@@ -58,35 +62,35 @@
   </div>
   <div class="prices-main" data-group="shop">
     <ul class="rows">
-<li class="row" data-panel="growth">
+<li class="row" id="botho-growth-oil" data-panel="growth">
   <div class="row-head"><h3 class="h3">Botho growth oil</h3><span class="amount">P95</span></div>
   <p>Castor, coconut and rosemary oils to nourish the scalp, reduce breakage and support growth.</p>
-  <div class="row-meta"><span>60ml bottle</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Botho%20growth%20oil." target="_blank" rel="noopener" aria-label="Order: Botho growth oil">Order</a></div>
+  <div class="row-meta"><span>60ml bottle</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Botho%20growth%20oil." target="_blank" rel="noopener" data-enquire="order" data-item="Botho growth oil" aria-label="Order on WhatsApp: Botho growth oil">Order on WhatsApp</a></span></div>
 </li>
-<li class="row" data-panel="moisture">
+<li class="row" id="deep-repair-mask" data-panel="moisture">
   <div class="row-head"><h3 class="h3">Deep repair mask</h3><span class="amount">P110</span></div>
   <p>Weekly shea butter and honey mask for dry, brittle or over-processed hair.</p>
-  <div class="row-meta"><span>250ml jar</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Deep%20repair%20mask." target="_blank" rel="noopener" aria-label="Order: Deep repair mask">Order</a></div>
+  <div class="row-meta"><span>250ml jar</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Deep%20repair%20mask." target="_blank" rel="noopener" data-enquire="order" data-item="Deep repair mask" aria-label="Order on WhatsApp: Deep repair mask">Order on WhatsApp</a></span></div>
 </li>
-<li class="row" data-panel="bundle growth">
+<li class="row" id="12-week-growth-bundle" data-panel="bundle growth">
   <div class="row-head"><h3 class="h3">12-week growth bundle</h3><span class="amount">P220</span></div>
   <p>Growth oil, deep repair mask and strengthening shampoo. Save P70.</p>
-  <div class="row-meta"><span>3-item kit</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%2012-week%20growth%20bundle." target="_blank" rel="noopener" aria-label="Order: 12-week growth bundle">Order</a></div>
+  <div class="row-meta"><span>3-item kit</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%2012-week%20growth%20bundle." target="_blank" rel="noopener" data-enquire="order" data-item="12-week growth bundle" aria-label="Order on WhatsApp: 12-week growth bundle">Order on WhatsApp</a></span></div>
 </li>
-<li class="row" data-panel="daily">
+<li class="row" id="strengthening-shampoo" data-panel="daily">
   <div class="row-head"><h3 class="h3">Strengthening shampoo</h3><span class="amount">P85</span></div>
   <p>Sulfate-free, with biotin and keratin. Cleanses gently.</p>
-  <div class="row-meta"><span>200ml bottle</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Strengthening%20shampoo." target="_blank" rel="noopener" aria-label="Order: Strengthening shampoo">Order</a></div>
+  <div class="row-meta"><span>200ml bottle</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Strengthening%20shampoo." target="_blank" rel="noopener" data-enquire="order" data-item="Strengthening shampoo" aria-label="Order on WhatsApp: Strengthening shampoo">Order on WhatsApp</a></span></div>
 </li>
-<li class="row" data-panel="daily moisture">
+<li class="row" id="leave-in-conditioner" data-panel="daily moisture">
   <div class="row-head"><h3 class="h3">Leave-in conditioner</h3><span class="amount">P75</span></div>
   <p>Light daily spray that detangles and softens. Good for natural and braided styles.</p>
-  <div class="row-meta"><span>150ml spray</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Leave-in%20conditioner." target="_blank" rel="noopener" aria-label="Order: Leave-in conditioner">Order</a></div>
+  <div class="row-meta"><span>150ml spray</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Leave-in%20conditioner." target="_blank" rel="noopener" data-enquire="order" data-item="Leave-in conditioner" aria-label="Order on WhatsApp: Leave-in conditioner">Order on WhatsApp</a></span></div>
 </li>
-<li class="row" data-panel="growth">
+<li class="row" id="scalp-activation-serum" data-panel="growth">
   <div class="row-head"><h3 class="h3">Scalp activation serum</h3><span class="amount">P120</span></div>
   <p>Peppermint and neem oil to refresh and care for the scalp.</p>
-  <div class="row-meta"><span>30ml dropper</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Scalp%20activation%20serum." target="_blank" rel="noopener" aria-label="Order: Scalp activation serum">Order</a></div>
+  <div class="row-meta"><span>30ml dropper</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%20Scalp%20activation%20serum." target="_blank" rel="noopener" data-enquire="order" data-item="Scalp activation serum" aria-label="Order on WhatsApp: Scalp activation serum">Order on WhatsApp</a></span></div>
 </li>
     </ul>
   </div>
@@ -103,7 +107,7 @@
   <div class="fact"><h3 class="h3">Deep repair mask, 250ml</h3><p>Weekly moisture treatment.</p></div>
   <div class="fact"><h3 class="h3">Strengthening shampoo, 200ml</h3><p>Twice-weekly cleanse.</p></div>
 </div>
-      <a class="btn" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%2012-week%20growth%20bundle." target="_blank" rel="noopener">Order the bundle</a>
+      <a class="btn" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%3A%2012-week%20growth%20bundle." target="_blank" rel="noopener" data-enquire="order" data-item="12-week growth bundle">Order the bundle</a>
     </div>
   </div>
 </section>
@@ -153,7 +157,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <h2 class="h2">Keep the routine <em>going.</em></h2>
-      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener" data-enquire="order">Order on WhatsApp</a>
     </div>
     <p class="wordmark" aria-hidden="true">BOTHO</p>
     <nav class="footer-nav" aria-label="Footer">
@@ -161,10 +165,14 @@
       <a href="../services/plaiting.html">Plaiting</a>
       <a href="../services/treatments.html">Treatments</a>
       <a href="../services/products.html">Products</a>
+      <a href="../work.html">Our work</a>
+      <a href="../prices.html">Prices</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../contact.html">Contact</a>
     </nav>
     <div class="footer-base">
       <span>© 2026 Botho Hair Boutique, Gaborone</span>
-      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20question." target="_blank" rel="noopener" data-enquire="question">+267 78 416 589</a></span>
       <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>

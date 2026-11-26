@@ -10,7 +10,9 @@
 <link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="../catalogue.js" defer></script>
 <script src="../site.js" defer></script>
+<script src="../enquiry.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +25,12 @@
   <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../services.html" aria-current="page">Services</a>
-    <a href="../index.html#work">Our work</a>
-    <a href="../index.html#prices">Prices</a>
-    <a href="../index.html#faq">FAQ</a>
-    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a href="../services/products.html">Products</a>
+    <a href="../work.html">Our work</a>
+    <a href="../prices.html">Prices</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../contact.html">Contact</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a>
   </nav>
 </header>
 
@@ -36,7 +40,7 @@
     <nav class="crumbs rise" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Plaiting</span></nav>
     <h1 class="display rise d1"><span>Neat parts,</span> <em>gentle hands.</em></h1>
     <p class="lead rise d2">Long-lasting protective styles for your hair type and face shape.</p>
-    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book a session</a><a href="#styles">See styles and prices</a></div>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener" data-enquire="booking">Book a session</a><a href="#styles">See styles and prices</a></div>
   </div>
   <div class="hero-art rise d1">
     <div class="blob" aria-hidden="true"></div>
@@ -54,39 +58,39 @@
     <p class="eyebrow">Styles and prices</p>
     <h2 class="h2">Pick your <em>style.</em></h2>
     <p class="small">Prices in Pula and start from the amount shown. Length and thickness can change the final price, so we confirm it before you book.</p>
-    <a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20photo%20of%20a%20style%20I%20want." target="_blank" rel="noopener">Send a reference photo</a>
+    <a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20photo%20of%20a%20style%20I%20want." target="_blank" rel="noopener" data-enquire="booking" data-item="Your own reference">Send a reference photo</a>
   </div>
   <div class="prices-main">
     <ul class="rows">
-<li class="row">
+<li class="row" id="straight-back-cornrows">
   <div class="row-head"><h3 class="h3">Straight back cornrows</h3><span class="amount">from P150</span></div>
   <p>Sleek cornrows going straight to the back, without extensions. Low-maintenance and always sharp.</p>
-  <div class="row-meta"><span>1.5 to 2.5 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Straight%20back%20cornrows." target="_blank" rel="noopener" aria-label="Book this style: Straight back cornrows">Book this style</a></div>
+  <div class="row-meta"><span>1.5 to 2.5 hours</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Straight%20back%20cornrows." target="_blank" rel="noopener" data-enquire="booking" data-item="Straight back cornrows" aria-label="Book this style: Straight back cornrows">Book this style</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="ghana-weaving">
   <div class="row-head"><h3 class="h3">Ghana weaving</h3><span class="amount">from P200</span></div>
   <p>Raised feed-in cornrows for special occasions and styles that last.</p>
-  <div class="row-meta"><span>2 to 4 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Ghana%20weaving." target="_blank" rel="noopener" aria-label="Book this style: Ghana weaving">Book this style</a></div>
+  <div class="row-meta"><span>2 to 4 hours</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Ghana%20weaving." target="_blank" rel="noopener" data-enquire="booking" data-item="Ghana weaving" aria-label="Book this style: Ghana weaving">Book this style</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="box-braids">
   <div class="row-head"><h3 class="h3">Box braids</h3><span class="amount">from P350</span></div>
   <p>Our most booked style. Small, medium or large individual braids. Lasts 4 to 6 weeks.</p>
-  <div class="row-meta"><span>3 to 6 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Box%20braids." target="_blank" rel="noopener" aria-label="Book this style: Box braids">Book this style</a></div>
+  <div class="row-meta"><span>3 to 6 hours</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Box%20braids." target="_blank" rel="noopener" data-enquire="booking" data-item="Box braids" aria-label="Book this style: Box braids">Book this style</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="knotless-braids">
   <div class="row-head"><h3 class="h3">Knotless braids</h3><span class="amount">from P400</span></div>
   <p>Lighter than box braids with no tension at the roots. Good for sensitive scalps.</p>
-  <div class="row-meta"><span>4 to 6 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Knotless%20braids." target="_blank" rel="noopener" aria-label="Book this style: Knotless braids">Book this style</a></div>
+  <div class="row-meta"><span>4 to 6 hours</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Knotless%20braids." target="_blank" rel="noopener" data-enquire="booking" data-item="Knotless braids" aria-label="Book this style: Knotless braids">Book this style</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="fulani-braids">
   <div class="row-head"><h3 class="h3">Fulani braids</h3><span class="amount">from P450</span></div>
   <p>Centre part, side braids and signature beads and accessories.</p>
-  <div class="row-meta"><span>4 to 7 hours</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Fulani%20braids." target="_blank" rel="noopener" aria-label="Book this style: Fulani braids">Book this style</a></div>
+  <div class="row-meta"><span>4 to 7 hours</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Fulani%20braids." target="_blank" rel="noopener" data-enquire="booking" data-item="Fulani braids" aria-label="Book this style: Fulani braids">Book this style</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="your-own-reference">
   <div class="row-head"><h3 class="h3">Your own reference</h3><span class="amount">Quote</span></div>
   <p>Send us a photo of the look you want. We'll quote it and confirm availability.</p>
-  <div class="row-meta"><span>Time varies</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Your%20own%20reference." target="_blank" rel="noopener" aria-label="Book this style: Your own reference">Book this style</a></div>
+  <div class="row-meta"><span>Time varies</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Your%20own%20reference." target="_blank" rel="noopener" data-enquire="booking" data-item="Your own reference" aria-label="Book this style: Your own reference">Book this style</a></span></div>
 </li>
     </ul>
   </div>
@@ -154,7 +158,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <h2 class="h2">Ready for your <em>next look?</em></h2>
-      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20plaiting%20session." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a>
     </div>
     <p class="wordmark" aria-hidden="true">BOTHO</p>
     <nav class="footer-nav" aria-label="Footer">
@@ -162,10 +166,14 @@
       <a href="../services/plaiting.html">Plaiting</a>
       <a href="../services/treatments.html">Treatments</a>
       <a href="../services/products.html">Products</a>
+      <a href="../work.html">Our work</a>
+      <a href="../prices.html">Prices</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../contact.html">Contact</a>
     </nav>
     <div class="footer-base">
       <span>© 2026 Botho Hair Boutique, Gaborone</span>
-      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20question." target="_blank" rel="noopener" data-enquire="question">+267 78 416 589</a></span>
       <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>

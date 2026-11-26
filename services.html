@@ -10,7 +10,9 @@
 <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="catalogue.js" defer></script>
 <script src="site.js" defer></script>
+<script src="enquiry.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +25,12 @@
   <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="services.html" aria-current="page">Services</a>
-    <a href="index.html#work">Our work</a>
-    <a href="index.html#prices">Prices</a>
-    <a href="index.html#faq">FAQ</a>
-    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'm%20not%20sure%20which%20service%20I%20need.%20Can%20you%20help%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <a href="services/products.html">Products</a>
+    <a href="work.html">Our work</a>
+    <a href="prices.html">Prices</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'm%20not%20sure%20which%20service%20I%20need.%20Can%20you%20help%3F" target="_blank" rel="noopener" data-enquire="question">Ask on WhatsApp</a>
   </nav>
 </header>
 
@@ -36,7 +40,7 @@
     <nav class="crumbs rise" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
     <h1 class="display rise d1"><span>Everything</span> <em>we do.</em></h1>
     <p class="lead rise d2">Plaiting, growth treatments and hair products. All bookable with one WhatsApp message.</p>
-    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a><a href="#plaiting">Browse services</a></div>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a><a href="#plaiting">Browse services</a></div>
   </div>
   <div class="hero-art rise d1">
     <div class="blob" aria-hidden="true"></div>
@@ -56,7 +60,7 @@
       <h2 class="h2">Plaiting that <em>lasts.</em></h2>
       <p class="body">From sleek cornrows to box braids and Fulani styles. Protective styles tailored to your hair type, face shape and week.</p>
       <ul class="ticks"><li>Cornrows</li><li>Box braids</li><li>Fulani braids</li><li>Straight back</li><li>Knotless braids</li></ul>
-      <div class="actions"><a class="btn" href="services/plaiting.html">See plaiting</a><span class="price">from P150</span></div>
+      <div class="actions"><a class="btn" href="services/plaiting.html">See plaiting</a><a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20plaiting." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a><span class="price">from P150</span></div>
     </div>
   </div>
 </section>
@@ -67,7 +71,7 @@
       <h2 class="h2">Treatments that <em>restore.</em></h2>
       <p class="body">Deep conditioning, scalp therapy and growth programmes for dry, damaged, thinning or over-processed hair.</p>
       <ul class="ticks"><li>Deep conditioning</li><li>Scalp therapy</li><li>Growth programme</li><li>Steam</li><li>Protein</li></ul>
-      <div class="actions"><a class="btn" href="services/treatments.html">See treatments</a><span class="price">from P120</span></div>
+      <div class="actions"><a class="btn" href="services/treatments.html">See treatments</a><a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20treatment." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a><span class="price">from P120</span></div>
     </div>
     <img class="arch-img" src="assets/img/afro-care.jpg" alt="Woman caring for her natural afro hair" width="1400" height="933" loading="lazy">
   </div>
@@ -80,7 +84,7 @@
       <h2 class="h2">Products for <em>home.</em></h2>
       <p class="body">Growth oils, repair masks and daily care. Buy in the salon or order on WhatsApp for delivery within Gaborone.</p>
       <ul class="ticks"><li>Growth oil</li><li>Repair mask</li><li>Growth bundle</li><li>Shampoo</li><li>Leave-in conditioner</li></ul>
-      <div class="actions"><a class="btn" href="services/products.html">Shop products</a><span class="price">from P75</span></div>
+      <div class="actions"><a class="btn" href="services/products.html">Shop products</a><a class="btn btn-line" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener" data-enquire="order">Order on WhatsApp</a><span class="price">from P75</span></div>
     </div>
   </div>
 </section>
@@ -94,21 +98,25 @@
     </div>
     <div class="prices-main">
       <ul class="rows">
-<li class="row">
+<li class="row" id="scalp-massage">
   <div class="row-head"><h3 class="h3">Scalp massage</h3><span class="amount">+P50</span></div>
   <p>Stimulates circulation and helps you unwind.</p>
+  <div class="row-meta"><span></span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Scalp%20massage." target="_blank" rel="noopener" data-enquire="booking" data-item="Scalp massage" aria-label="Add to booking: Scalp massage">Add to booking</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="edge-control-and-styling">
   <div class="row-head"><h3 class="h3">Edge control and styling</h3><span class="amount">+P30</span></div>
   <p>Precise edge laying and finishing.</p>
+  <div class="row-meta"><span></span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Edge%20control%20and%20styling." target="_blank" rel="noopener" data-enquire="booking" data-item="Edge control and styling" aria-label="Add to booking: Edge control and styling">Add to booking</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="hot-oil-treatment">
   <div class="row-head"><h3 class="h3">Hot oil treatment</h3><span class="amount">+P60</span></div>
   <p>Warm oil before your style to seal moisture and add shine.</p>
+  <div class="row-meta"><span></span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Hot%20oil%20treatment." target="_blank" rel="noopener" data-enquire="booking" data-item="Hot oil treatment" aria-label="Add to booking: Hot oil treatment">Add to booking</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="take-home-product">
   <div class="row-head"><h3 class="h3">Take-home product</h3><span class="amount">from P75</span></div>
   <p>The right product for your hair type, chosen by your stylist.</p>
+  <div class="row-meta"><span></span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20order%20some%20products." target="_blank" rel="noopener" data-enquire="order" aria-label="Order on WhatsApp: Take-home product">Order on WhatsApp</a></span></div>
 </li>
       </ul>
     </div>
@@ -134,7 +142,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <h2 class="h2">Not sure what <em>you need?</em></h2>
-      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'm%20not%20sure%20which%20service%20I%20need.%20Can%20you%20help%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'm%20not%20sure%20which%20service%20I%20need.%20Can%20you%20help%3F" target="_blank" rel="noopener" data-enquire="question">Ask on WhatsApp</a>
     </div>
     <p class="wordmark" aria-hidden="true">BOTHO</p>
     <nav class="footer-nav" aria-label="Footer">
@@ -142,10 +150,14 @@
       <a href="services/plaiting.html">Plaiting</a>
       <a href="services/treatments.html">Treatments</a>
       <a href="services/products.html">Products</a>
+      <a href="work.html">Our work</a>
+      <a href="prices.html">Prices</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="footer-base">
       <span>© 2026 Botho Hair Boutique, Gaborone</span>
-      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20question." target="_blank" rel="noopener" data-enquire="question">+267 78 416 589</a></span>
       <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>

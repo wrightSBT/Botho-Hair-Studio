@@ -10,7 +10,9 @@
 <link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="../catalogue.js" defer></script>
 <script src="../site.js" defer></script>
+<script src="../enquiry.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +25,12 @@
   <button class="btn btn-line btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../services.html" aria-current="page">Services</a>
-    <a href="../index.html#work">Our work</a>
-    <a href="../index.html#prices">Prices</a>
-    <a href="../index.html#faq">FAQ</a>
-    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a href="../services/products.html">Products</a>
+    <a href="../work.html">Our work</a>
+    <a href="../prices.html">Prices</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../contact.html">Contact</a>
+    <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a>
   </nav>
 </header>
 
@@ -36,7 +40,7 @@
     <nav class="crumbs rise" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Treatments</span></nav>
     <h1 class="display rise d1"><span>Healthy from</span> <em>root to tip.</em></h1>
     <p class="lead rise d2">Deep nourishment, scalp care and growth programmes that strengthen every strand.</p>
-    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book a treatment</a><a href="#treatments">See treatments</a></div>
+    <div class="actions rise d3"><a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener" data-enquire="booking">Book a treatment</a><a href="#treatments">See treatments</a></div>
   </div>
   <div class="hero-art rise d1">
     <div class="blob" aria-hidden="true"></div>
@@ -57,35 +61,35 @@
   </div>
   <div class="prices-main">
     <ul class="rows">
-<li class="row">
+<li class="row" id="deep-conditioning">
   <div class="row-head"><h3 class="h3">Deep conditioning</h3><span class="amount">from P120</span></div>
   <p>Intensive moisture for dry, brittle or over-processed hair, sealed in with heat.</p>
   <ul class="ticks"><li>Restores softness</li><li>Reduces breakage</li><li>Adds shine</li></ul>
-  <div class="row-meta"><span>45 to 60 minutes · All hair types</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Deep%20conditioning." target="_blank" rel="noopener" aria-label="Book this treatment: Deep conditioning">Book this treatment</a></div>
+  <div class="row-meta"><span>45 to 60 minutes · All hair types</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Deep%20conditioning." target="_blank" rel="noopener" data-enquire="booking" data-item="Deep conditioning" aria-label="Book this treatment: Deep conditioning">Book this treatment</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="scalp-therapy">
   <div class="row-head"><h3 class="h3">Scalp therapy</h3><span class="amount">from P150</span></div>
   <p>Exfoliation, massage and nourishing oil for dryness, itching, dandruff or buildup.</p>
   <ul class="ticks"><li>Relieves flaking</li><li>Stimulates circulation</li><li>Clears buildup</li></ul>
-  <div class="row-meta"><span>30 to 45 minutes · All hair types</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Scalp%20therapy." target="_blank" rel="noopener" aria-label="Book this treatment: Scalp therapy">Book this treatment</a></div>
+  <div class="row-meta"><span>30 to 45 minutes · All hair types</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Scalp%20therapy." target="_blank" rel="noopener" data-enquire="booking" data-item="Scalp therapy" aria-label="Book this treatment: Scalp therapy">Book this treatment</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="protein-treatment">
   <div class="row-head"><h3 class="h3">Protein treatment</h3><span class="amount">from P160</span></div>
   <p>Rebuilds the hair's structure when it is weak, damaged or over-stretched.</p>
   <ul class="ticks"><li>Restores strength</li><li>Reduces breakage</li><li>Smooths the cuticle</li></ul>
-  <div class="row-meta"><span>45 to 60 minutes · Damaged hair</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Protein%20treatment." target="_blank" rel="noopener" aria-label="Book this treatment: Protein treatment">Book this treatment</a></div>
+  <div class="row-meta"><span>45 to 60 minutes · Damaged hair</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Protein%20treatment." target="_blank" rel="noopener" data-enquire="booking" data-item="Protein treatment" aria-label="Book this treatment: Protein treatment">Book this treatment</a></span></div>
 </li>
-<li class="row">
+<li class="row" id="steam-treatment">
   <div class="row-head"><h3 class="h3">Steam treatment</h3><span class="amount">from P180</span></div>
   <p>Steam opens the cuticle so moisture and conditioner can get in deeply.</p>
   <ul class="ticks"><li>Holds moisture</li><li>Softens and detangles</li><li>Helps products absorb</li></ul>
-  <div class="row-meta"><span>60 to 75 minutes · Natural hair</span><a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Steam%20treatment." target="_blank" rel="noopener" aria-label="Book this treatment: Steam treatment">Book this treatment</a></div>
+  <div class="row-meta"><span>60 to 75 minutes · Natural hair</span><span class="row-actions"><a class="btn btn-sm btn-line ask" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Steam%20treatment." target="_blank" rel="noopener" data-enquire="booking" data-item="Steam treatment" aria-label="Book this treatment: Steam treatment">Book this treatment</a></span></div>
 </li>
     </ul>
   </div>
 </section>
 
-<section class="band-petal">
+<section class="band-petal" id="growth-programme">
   <div class="wrap split">
     <div class="collage">
       <img class="collage-a" src="../assets/img/stylist-sectioning.jpg" alt="Stylist working through a client's hair" width="1400" height="933" loading="lazy">
@@ -100,7 +104,7 @@
   <div class="fact"><h3 class="h3">Month 2: strengthen</h3><p>Protein treatment, scalp therapy and a growth oil routine at home.</p></div>
   <div class="fact"><h3 class="h3">Month 3: maintain</h3><p>Steam treatment, progress photos and a long-term care plan.</p></div>
 </div>
-      <a class="btn" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20start%20the%203-month%20growth%20programme." target="_blank" rel="noopener">Start the programme</a>
+      <a class="btn" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Growth%20programme." target="_blank" rel="noopener" data-enquire="booking" data-item="Growth programme">Start the programme</a>
     </div>
   </div>
 </section>
@@ -112,19 +116,19 @@
       <h3 class="h3">Single session</h3>
       <div><p class="amount">P120 to P180</p><p>per treatment</p></div>
       <ul><li>Conditioning, scalp, protein or steam</li><li>30 to 75 minutes</li><li>Aftercare advice</li></ul>
-      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Single%20session." target="_blank" rel="noopener">Book a session</a>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Single%20session." target="_blank" rel="noopener" data-enquire="booking" data-item="Single session">Book a session</a>
     </article>
     <article class="card dark">
       <h3 class="h3">Growth programme</h3>
       <div><p class="amount">P700</p><p>for 3 months</p></div>
       <ul><li>3 monthly sessions</li><li>Take-home product kit</li><li>Progress photos</li><li>Personal care routine</li></ul>
-      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Growth%20programme." target="_blank" rel="noopener">Start the programme</a>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Growth%20programme." target="_blank" rel="noopener" data-enquire="booking" data-item="Growth programme">Start the programme</a>
     </article>
     <article class="card">
       <h3 class="h3">Full spa treatment</h3>
       <div><p class="amount">P380</p><p>per session</p></div>
       <ul><li>Steam, protein and deep conditioning</li><li>Scalp massage</li><li>90 minutes</li></ul>
-      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Full%20spa%20treatment." target="_blank" rel="noopener">Book a session</a>
+      <a class="btn btn-sm" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%3A%20Full%20spa%20treatment." target="_blank" rel="noopener" data-enquire="booking" data-item="Full spa treatment">Book a session</a>
     </article>
   </div>
 </section>
@@ -145,7 +149,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <h2 class="h2">Give your hair <em>some care.</em></h2>
-      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="btn btn-lg" href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20a%20hair%20treatment." target="_blank" rel="noopener" data-enquire="booking">Book on WhatsApp</a>
     </div>
     <p class="wordmark" aria-hidden="true">BOTHO</p>
     <nav class="footer-nav" aria-label="Footer">
@@ -153,10 +157,14 @@
       <a href="../services/plaiting.html">Plaiting</a>
       <a href="../services/treatments.html">Treatments</a>
       <a href="../services/products.html">Products</a>
+      <a href="../work.html">Our work</a>
+      <a href="../prices.html">Prices</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../contact.html">Contact</a>
     </nav>
     <div class="footer-base">
       <span>© 2026 Botho Hair Boutique, Gaborone</span>
-      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">+267 78 416 589</a></span>
+      <span>WhatsApp <a href="https://wa.me/26778416589?text=Hi%20Botho!%20I%20have%20a%20question." target="_blank" rel="noopener" data-enquire="question">+267 78 416 589</a></span>
       <span class="footer-links"><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="#top">Back to top</a></span>
     </div>
   </div>
